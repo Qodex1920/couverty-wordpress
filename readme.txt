@@ -21,7 +21,7 @@ Le plugin officiel Couverty affiche le menu de votre restaurant, la carte des bo
 * Synchronisation automatique des données dans des types de contenu WordPress, utilisables par tous les constructeurs de pages
 * Cache local : le site continue d'afficher vos données même si l'API est momentanément injoignable
 * Bouton de réservation flottant configurable
-* Réservations transmises à Google Tag Manager et Google Analytics 4 (événement `couverty_reservation`), pour mesurer vos conversions publicitaires
+* Réservations transmises à Google Tag Manager et Google Analytics 4 (événement `booking_created`, le même que Zenchef), pour mesurer vos conversions publicitaires
 * API REST et fonctions PHP pour les intégrations sur mesure
 * Mises à jour automatiques
 

@@ -218,7 +218,7 @@ class Couverty {
 	 *
 	 * One script (widget.js, served by Couverty) mounts the reservation widgets of
 	 * the page and, when it carries a `slug`, the floating button. It also relays
-	 * each booking to the site's tags (`couverty_reservation` event). The
+	 * each booking to the site's tags (`booking_created` event). The
 	 * reservation template enqueues the same handle, so a page loads it once.
 	 */
 	private function register_widget_script() {
