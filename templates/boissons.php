@@ -43,19 +43,19 @@ $category_level = ! empty( $data['boissonsTitre'] ) ? 3 : 2;
 				?>
 			<?php endif; ?>
 
+			<?php $price_labels = $show_prices ? couverty_price_labels( $category ) : ''; ?>
+			<?php if ( '' !== $price_labels ) : ?>
+				<p class="couverty-category__price-labels"><?php echo esc_html( $price_labels ); ?></p>
+			<?php endif; ?>
+
 			<div class="couverty-category__items">
 				<?php foreach ( $category['boissons'] ?? [] as $boisson ) : ?>
 					<div class="couverty-boisson">
 						<div class="couverty-boisson__header">
 							<span class="couverty-boisson__name"><?php echo esc_html( $boisson['nom'] ?? '' ); ?></span>
-							<?php if ( $show_prices && isset( $boisson['prix'] ) ) : ?>
-								<span class="couverty-boisson__price">
-									<?php if ( ! empty( $boisson['prixAffichage'] ) ) : ?>
-										<?php echo esc_html( $boisson['prixAffichage'] ); ?>
-									<?php else : ?>
-										<?php echo esc_html( number_format( (float) $boisson['prix'], 2, '.', '' ) ); ?>
-									<?php endif; ?>
-								</span>
+							<?php $prices = $show_prices ? couverty_item_prices( $boisson, $category ) : ''; ?>
+							<?php if ( '' !== $prices ) : ?>
+								<span class="couverty-boisson__price"><?php echo esc_html( $prices ); ?></span>
 							<?php endif; ?>
 						</div>
 

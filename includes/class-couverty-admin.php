@@ -157,8 +157,11 @@ class Couverty_Admin {
 			$sanitized['slug'] = sanitize_text_field( $settings['slug'] );
 		}
 
+		// Only the durations offered by the select: 0 or a negative number would
+		// turn the cache off, or into one that never refreshes.
 		if ( isset( $settings['cache_duration'] ) ) {
-			$sanitized['cache_duration'] = (int) $settings['cache_duration'];
+			$duration                    = (int) $settings['cache_duration'];
+			$sanitized['cache_duration'] = array_key_exists( $duration, $this->cache_durations() ) ? $duration : 600;
 		}
 
 		if ( isset( $settings['floating_text'] ) ) {
@@ -228,7 +231,8 @@ class Couverty_Admin {
 	private function get_meta_fields() {
 		return array(
 			'couverty_plat' => array(
-				'couverty_prix'        => array( 'label' => __( 'Prix', 'couverty' ), 'type' => 'string', 'hint' => 'CHF 18.- / CHF 28.-' ),
+				'couverty_prix'        => array( 'label' => __( 'Prix', 'couverty' ), 'type' => 'string', 'hint' => '18.- / 28.-' ),
+				'couverty_prix_libelles' => array( 'label' => __( 'Libellés des prix', 'couverty' ), 'type' => 'string', 'hint' => 'Verre / Bouteille' ),
 				'couverty_image_url'   => array( 'label' => __( 'Image URL', 'couverty' ), 'type' => 'string' ),
 				'couverty_vegetarien'  => array( 'label' => __( 'Végétarien', 'couverty' ), 'type' => 'boolean' ),
 				'couverty_vegan'       => array( 'label' => __( 'Végan', 'couverty' ), 'type' => 'boolean' ),
@@ -236,13 +240,14 @@ class Couverty_Admin {
 				'couverty_allergenes'  => array( 'label' => __( 'Allergènes', 'couverty' ), 'type' => 'string' ),
 			),
 			'couverty_boisson' => array(
-				'couverty_prix'   => array( 'label' => __( 'Prix', 'couverty' ), 'type' => 'string', 'hint' => 'CHF 5.- / CHF 8.-' ),
+				'couverty_prix'   => array( 'label' => __( 'Prix', 'couverty' ), 'type' => 'string', 'hint' => '5.- / 8.-' ),
+				'couverty_prix_libelles' => array( 'label' => __( 'Libellés des prix', 'couverty' ), 'type' => 'string', 'hint' => 'Verre / Bouteille' ),
 				'couverty_volume' => array( 'label' => __( 'Volume', 'couverty' ), 'type' => 'string' ),
 				'couverty_region' => array( 'label' => __( 'Région', 'couverty' ), 'type' => 'string' ),
 				'couverty_annee'  => array( 'label' => __( 'Année', 'couverty' ), 'type' => 'integer' ),
 			),
 			'couverty_menu_jour' => array(
-				'couverty_prix'       => array( 'label' => __( 'Prix', 'couverty' ), 'type' => 'string', 'hint' => 'CHF 18.-' ),
+				'couverty_prix'       => array( 'label' => __( 'Prix', 'couverty' ), 'type' => 'string', 'hint' => '18.-' ),
 				'couverty_jour_label' => array( 'label' => __( 'Jour', 'couverty' ), 'type' => 'string' ),
 				'couverty_entree'     => array( 'label' => __( 'Entrée', 'couverty' ), 'type' => 'string' ),
 				'couverty_plat'       => array( 'label' => __( 'Plat', 'couverty' ), 'type' => 'string' ),
@@ -646,7 +651,7 @@ class Couverty_Admin {
 		<?php if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) : ?>
 			<div class="notice notice-warning inline">
 				<p>
-					<?php esc_html_e( 'WP-Cron est désactivé sur ce site : la synchronisation automatique dépend donc de la tâche planifiée configurée chez votre hébergeur. Sinon, utilisez le bouton « Synchroniser ».', 'couverty' ); ?>
+					<?php esc_html_e( 'WP-Cron est désactivé sur ce site : la synchronisation automatique dépend donc de la tâche planifiée configurée chez votre hébergeur. Sinon, utilisez le bouton « Actualiser depuis Couverty ».', 'couverty' ); ?>
 				</p>
 			</div>
 		<?php endif; ?>
@@ -848,7 +853,7 @@ class Couverty_Admin {
 			<div class="couverty-callout couverty-callout--info">
 				<strong><?php esc_html_e( 'En trois étapes :', 'couverty' ); ?></strong>
 				<ol>
-					<li><?php esc_html_e( 'Créez une boucle de requête (Query Loop) et choisissez un type de contenu Couverty', 'couverty' ); ?></li>
+					<li><?php esc_html_e( 'Dans votre constructeur de pages, créez une boucle (Query Loop) sur un type de contenu Couverty', 'couverty' ); ?></li>
 					<li><?php esc_html_e( 'Dans la boucle, utilisez « Champ personnalisé » ou « Données dynamiques »', 'couverty' ); ?></li>
 					<li><?php esc_html_e( 'Collez le nom du champ depuis les tableaux ci-dessous', 'couverty' ); ?></li>
 				</ol>
@@ -934,7 +939,7 @@ class Couverty_Admin {
 					</tr>
 					<tr>
 						<td><strong>WordPress</strong></td>
-						<td><?php esc_html_e( 'Blocs Couverty, ou bloc Boucle de requête filtré sur un type de contenu Couverty', 'couverty' ); ?></td>
+						<td><?php esc_html_e( 'Blocs et shortcodes Couverty. Le bloc Boucle de requête de WordPress ne propose pas ces types de contenu, qui n\'ont pas de page propre.', 'couverty' ); ?></td>
 					</tr>
 					<tr>
 						<td><strong>PHP</strong></td>
@@ -1095,20 +1100,28 @@ foreach ( $menu['categories'] as $categorie ) {
 	}
 
 	/**
-	 * Render cache duration field
+	 * Cache durations offered by the settings screen, in seconds.
+	 *
+	 * @return array Seconds => label.
 	 */
-	public function render_cache_duration_field() {
-		$settings        = Couverty::get_settings();
-		$cache_duration  = isset( $settings['cache_duration'] ) ? (int) $settings['cache_duration'] : 600;
-		$cache_durations = array(
+	private function cache_durations() {
+		return array(
 			300  => __( '5 minutes', 'couverty' ),
 			600  => __( '10 minutes', 'couverty' ),
 			1800 => __( '30 minutes', 'couverty' ),
 			3600 => __( '1 heure', 'couverty' ),
 		);
+	}
+
+	/**
+	 * Render cache duration field
+	 */
+	public function render_cache_duration_field() {
+		$settings        = Couverty::get_settings();
+		$cache_duration = isset( $settings['cache_duration'] ) ? (int) $settings['cache_duration'] : 600;
 		?>
 		<select id="couverty_cache_duration" name="couverty_settings[cache_duration]">
-			<?php foreach ( $cache_durations as $value => $label ) : ?>
+			<?php foreach ( $this->cache_durations() as $value => $label ) : ?>
 				<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $cache_duration, $value ); ?>>
 					<?php echo esc_html( $label ); ?>
 				</option>
@@ -1157,6 +1170,7 @@ foreach ( $menu['categories'] as $categorie ) {
 			class="regular-text"
 			placeholder="<?php esc_attr_e( 'Réserver', 'couverty' ); ?>"
 		/>
+		<p class="description"><?php esc_html_e( 'Laissez vide pour reprendre le libellé du widget, traduit dans la langue du visiteur.', 'couverty' ); ?></p>
 		<?php
 	}
 }

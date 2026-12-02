@@ -10,9 +10,22 @@ class Couverty_API {
 	 * How long a failed request is remembered before we retry the API.
 	 *
 	 * Without this, a Couverty outage means every page view fires a fresh
-	 * 15-second blocking HTTP request.
+	 * blocking HTTP request.
 	 */
 	const FAILURE_TTL = 60;
+
+	/**
+	 * How long the last good answer is kept, to be served while the API is down.
+	 *
+	 * Never 0: a transient without expiry is autoloaded on every request.
+	 */
+	const STALE_TTL = WEEK_IN_SECONDS;
+
+	/**
+	 * Seconds a visitor's page view may wait on the API, and what a sync may.
+	 */
+	const TIMEOUT_PAGE = 8;
+	const TIMEOUT_SYNC = 15;
 
 	/**
 	 * API key
@@ -51,6 +64,10 @@ class Couverty_API {
 		$this->api_key        = isset( $settings['api_key'] ) ? $settings['api_key'] : '';
 		$this->base_url       = isset( $settings['base_url'] ) ? $settings['base_url'] : 'https://couverty.ch';
 		$this->cache_duration = isset( $settings['cache_duration'] ) ? (int) $settings['cache_duration'] : 600;
+
+		if ( $this->cache_duration <= 0 ) {
+			$this->cache_duration = 600;
+		}
 	}
 
 	/**
@@ -58,10 +75,11 @@ class Couverty_API {
 	 *
 	 * @param string $endpoint API endpoint
 	 * @param array  $params   Query parameters
+	 * @param int    $timeout  Seconds to wait for the answer
 	 *
 	 * @return array|WP_Error Decoded payload, or WP_Error describing what went wrong.
 	 */
-	private function request( $endpoint, $params = array() ) {
+	private function request( $endpoint, $params, $timeout ) {
 		if ( empty( $this->api_key ) ) {
 			return new WP_Error(
 				'couverty_no_api_key',
@@ -76,7 +94,7 @@ class Couverty_API {
 		}
 
 		$response = wp_remote_get( $url, array(
-			'timeout'    => 15,
+			'timeout'    => $timeout,
 			'user-agent' => 'Couverty-WP/' . COUVERTY_VERSION . '; ' . home_url( '/' ),
 			'headers'    => array(
 				'X-API-Key' => $this->api_key,
@@ -169,30 +187,35 @@ class Couverty_API {
 	/**
 	 * Get menu
 	 *
-	 * @param string $type Menu type (all, boissons, plats, etc.)
+	 * Always the full payload (`plats`, `boissons`, `menuSemaine`): one request
+	 * and one cache entry serve every block of a page, and a sync refreshes all
+	 * of them at once.
+	 *
+	 * @param string $type  Ignored. Kept so that a `get_menu( 'plats' )` written
+	 *                      against an earlier version is not read as `$force`.
+	 * @param bool   $force Ask the API now, ignoring the cache (sync).
 	 *
 	 * @return array|null
 	 */
-	public function get_menu( $type = 'all' ) {
-		$cache_key = "couverty_menu_{$type}";
-		return $this->get_cached( $cache_key, function() use ( $type ) {
-			return $this->request( '/api/public/v1/menu', array( 'type' => $type ) );
-		} );
+	public function get_menu( $type = 'all', $force = false ) {
+		return $this->get_cached( 'couverty_menu_all', '/api/public/v1/menu', array( 'type' => 'all' ), $force );
 	}
 
 	/**
 	 * Get restaurant info
 	 *
+	 * @param bool $force Ask the API now, ignoring the cache (sync).
+	 *
 	 * @return array|null
 	 */
-	public function get_restaurant_info() {
-		return $this->get_cached( 'couverty_restaurant', function() {
-			return $this->request( '/api/public/v1/restaurant' );
-		} );
+	public function get_restaurant_info( $force = false ) {
+		return $this->get_cached( 'couverty_restaurant', '/api/public/v1/restaurant', array(), $force );
 	}
 
 	/**
 	 * Get upcoming events for a tenant
+	 *
+	 * Not cached: only the sync reads them, and it wants the current list.
 	 *
 	 * @param string $slug Tenant slug.
 	 * @return array|null Array of events or null on error. Response shape: { events: [...] }.
@@ -201,10 +224,12 @@ class Couverty_API {
 		if ( empty( $slug ) ) {
 			return null;
 		}
-		$cache_key = 'couverty_events_' . md5( $slug );
-		return $this->get_cached( $cache_key, function() use ( $slug ) {
-			return $this->request( '/api/public/' . rawurlencode( $slug ) . '/events' );
-		} );
+
+		$data = $this->request( '/api/public/' . rawurlencode( $slug ) . '/events', array(), self::TIMEOUT_SYNC );
+
+		$this->last_error = is_wp_error( $data ) ? $data : null;
+
+		return is_wp_error( $data ) ? null : $data;
 	}
 
 	/**
@@ -244,7 +269,7 @@ class Couverty_API {
 	public function test_connection() {
 		// Bypass both the positive and the negative cache for an explicit test.
 		$this->forget_failure( 'couverty_restaurant' );
-		$data = $this->request( '/api/public/v1/restaurant' );
+		$data = $this->request( '/api/public/v1/restaurant', array(), self::TIMEOUT_SYNC );
 
 		if ( is_wp_error( $data ) ) {
 			$this->last_error = $data;
@@ -270,19 +295,7 @@ class Couverty_API {
 	 * @return string[]
 	 */
 	private function cache_keys() {
-		$keys = array(
-			'couverty_menu_all',
-			'couverty_menu_plats',
-			'couverty_menu_boissons',
-			'couverty_restaurant',
-		);
-
-		$settings = Couverty::get_settings();
-		if ( ! empty( $settings['slug'] ) ) {
-			$keys[] = 'couverty_events_' . md5( $settings['slug'] );
-		}
-
-		return $keys;
+		return array( 'couverty_menu_all', 'couverty_restaurant' );
 	}
 
 	/**
@@ -329,28 +342,43 @@ class Couverty_API {
 	}
 
 	/**
-	 * Get cached value or call callback
+	 * Answer of an API endpoint, from the cache while it is fresh
 	 *
-	 * @param string   $key      Cache key
-	 * @param callable $callback Callback returning array|WP_Error
+	 * An entry stays fresh for the cache duration set in the plugin, then is kept
+	 * as a fallback: when the API fails, the page shows the last good answer
+	 * instead of an empty block.
+	 *
+	 * @param string $key      Cache key
+	 * @param string $endpoint API endpoint
+	 * @param array  $params   Query parameters
+	 * @param bool   $force    Ask the API now; a failure then returns null, so a
+	 *                         sync never mistakes old data for a fresh answer.
 	 *
 	 * @return array|null
 	 */
-	private function get_cached( $key, $callback ) {
-		$cached = get_transient( $key );
+	private function get_cached( $key, $endpoint, $params, $force ) {
+		$stale = null;
 
-		if ( false !== $cached ) {
-			return $cached;
+		if ( ! $force ) {
+			$entry = get_transient( $key );
+
+			if ( is_array( $entry ) && isset( $entry['couverty_cached_at'], $entry['data'] ) ) {
+				$stale = $entry['data'];
+
+				if ( time() - (int) $entry['couverty_cached_at'] < $this->cache_duration ) {
+					return $stale;
+				}
+			}
+
+			// Back off instead of replaying a timeout on every page view.
+			$recent_failure = get_transient( $this->failure_key( $key ) );
+			if ( false !== $recent_failure ) {
+				$this->last_error = new WP_Error( $recent_failure['code'], $recent_failure['message'] );
+				return $stale;
+			}
 		}
 
-		// Back off instead of replaying a 15s timeout on every page view.
-		$recent_failure = get_transient( $this->failure_key( $key ) );
-		if ( false !== $recent_failure ) {
-			$this->last_error = new WP_Error( $recent_failure['code'], $recent_failure['message'] );
-			return null;
-		}
-
-		$value = call_user_func( $callback );
+		$value = $this->request( $endpoint, $params, $force ? self::TIMEOUT_SYNC : self::TIMEOUT_PAGE );
 
 		if ( is_wp_error( $value ) ) {
 			$this->last_error = $value;
@@ -362,11 +390,24 @@ class Couverty_API {
 				),
 				self::FAILURE_TTL
 			);
-			return null;
+			return $stale;
 		}
 
 		$this->last_error = null;
-		set_transient( $key, $value, $this->cache_duration );
+
+		// A page view only gets here when no failure is on record.
+		if ( $force ) {
+			$this->forget_failure( $key );
+		}
+
+		set_transient(
+			$key,
+			array(
+				'couverty_cached_at' => time(),
+				'data'               => $value,
+			),
+			self::STALE_TTL
+		);
 
 		return $value;
 	}

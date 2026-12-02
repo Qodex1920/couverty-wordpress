@@ -21,16 +21,7 @@ $show_price = isset( $atts['show_price'] ) ? filter_var( $atts['show_price'], FI
 $part       = isset( $atts['part'] ) ? $atts['part'] : 'all';
 $only_today = isset( $atts['day'] ) && 'today' === $atts['day'];
 
-$day_labels = [
-	0 => __( 'Semaine', 'couverty' ),
-	1 => __( 'Lundi', 'couverty' ),
-	2 => __( 'Mardi', 'couverty' ),
-	3 => __( 'Mercredi', 'couverty' ),
-	4 => __( 'Jeudi', 'couverty' ),
-	5 => __( 'Vendredi', 'couverty' ),
-	6 => __( 'Samedi', 'couverty' ),
-	7 => __( 'Dimanche', 'couverty' ),
-];
+$day_labels = couverty_day_labels();
 
 $course_labels = [
 	'entrees'  => __( 'Entrée', 'couverty' ),
@@ -105,16 +96,13 @@ $service_of = static function ( $menu ) {
 	return isset( $menu['service'] ) && 'SOIR' === $menu['service'] ? 'SOIR' : 'MIDI';
 };
 
-// Group the menus by day. Jour 0 is the single weekly menu: the two modes never
-// mix, so the other one's rows are ignored rather than shown under a wrong label.
+// Group the menus by day. Jour 0 is the single weekly menu; the API only sends
+// the menus of the mode in use, the weekly one or the daily ones.
 $days = [];
 foreach ( $menus as $menu ) {
 	$jour = isset( $menu['jour'] ) ? (int) $menu['jour'] : 0;
 
 	if ( ! isset( $day_labels[ $jour ] ) ) {
-		continue;
-	}
-	if ( $menu_unique_semaine ? 0 !== $jour : 0 === $jour ) {
 		continue;
 	}
 	if ( $only_today && ! $menu_unique_semaine && $jour !== $current_day ) {
@@ -162,8 +150,7 @@ unset( $day_menus );
 		foreach ( $day_menus as $menu ) {
 			$services[ $service_of( $menu ) ] = true;
 
-			$prix           = isset( $menu['prix'] ) ? (float) $menu['prix'] : 0;
-			$price_labels[] = $prix > 0 ? 'CHF ' . number_format( $prix, 2, '.', '' ) : '';
+			$price_labels[] = couverty_format_price( isset( $menu['prix'] ) ? $menu['prix'] : 0 );
 		}
 
 		// Midi / Soir only when the day actually serves both.

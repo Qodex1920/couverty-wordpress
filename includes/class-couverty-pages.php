@@ -88,7 +88,7 @@ class Couverty_Pages {
 			'menu-du-jour' => array(
 				'title'       => __( 'Menu du jour', 'couverty' ),
 				'slug'        => _x( 'menu-du-jour', 'permalien de la page', 'couverty' ),
-				'description' => __( 'Le menu du jour ou de la semaine.', 'couverty' ),
+				'description' => __( 'Le menu du jour.', 'couverty' ),
 				'intro'       => __( 'Notre menu du moment. Cette page suit ce que nous servons aujourd\'hui, sans que nous ayons à la retoucher.', 'couverty' ),
 				'block'       => 'couverty/menu-du-jour',
 				'attributes'  => array(),

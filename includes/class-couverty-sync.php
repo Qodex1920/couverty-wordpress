@@ -215,7 +215,8 @@ class Couverty_Sync {
 	private function register_meta() {
 		$fields = array(
 			'couverty_plat' => array(
-				'couverty_prix'        => array( 'type' => 'string',  'default' => '', 'label' => __( 'Prix', 'couverty' ), 'description' => __( 'Formatted price, e.g. CHF 18.- / CHF 28.-', 'couverty' ) ),
+				'couverty_prix'        => array( 'type' => 'string',  'default' => '', 'label' => __( 'Prix', 'couverty' ), 'description' => __( 'Formatted price, e.g. 18.- / 28.-', 'couverty' ) ),
+				'couverty_prix_libelles' => array( 'type' => 'string', 'default' => '', 'label' => __( 'Libellés des prix', 'couverty' ), 'description' => __( 'Noms des colonnes de prix, par exemple Verre / Bouteille', 'couverty' ) ),
 				'couverty_image_url'   => array( 'type' => 'string',  'default' => '', 'label' => __( 'Image URL', 'couverty' ) ),
 				'couverty_vegetarien'  => array( 'type' => 'boolean', 'default' => false, 'label' => __( 'Végétarien', 'couverty' ) ),
 				'couverty_vegan'       => array( 'type' => 'boolean', 'default' => false, 'label' => __( 'Végan', 'couverty' ) ),
@@ -225,7 +226,8 @@ class Couverty_Sync {
 				'couverty_ordre'       => array( 'type' => 'integer', 'default' => 0 ),
 			),
 			'couverty_boisson' => array(
-				'couverty_prix'        => array( 'type' => 'string',  'default' => '', 'label' => __( 'Prix', 'couverty' ), 'description' => __( 'Formatted price, e.g. CHF 5.-', 'couverty' ) ),
+				'couverty_prix'        => array( 'type' => 'string',  'default' => '', 'label' => __( 'Prix', 'couverty' ), 'description' => __( 'Formatted price, e.g. 5.-', 'couverty' ) ),
+				'couverty_prix_libelles' => array( 'type' => 'string', 'default' => '', 'label' => __( 'Libellés des prix', 'couverty' ), 'description' => __( 'Noms des colonnes de prix, par exemple Verre / Bouteille', 'couverty' ) ),
 				'couverty_volume'      => array( 'type' => 'string',  'default' => '', 'label' => __( 'Volume', 'couverty' ) ),
 				'couverty_region'      => array( 'type' => 'string',  'default' => '', 'label' => __( 'Région', 'couverty' ) ),
 				'couverty_annee'       => array( 'type' => 'integer', 'default' => 0, 'label' => __( 'Année', 'couverty' ) ),
@@ -241,7 +243,7 @@ class Couverty_Sync {
 				'couverty_entree_html' => array( 'type' => 'string',  'default' => '', 'label' => __( 'Entrée (HTML)', 'couverty' ), 'description' => __( 'Alternatives séparées par un « ou » en italique : pour un élément texte qui accepte le HTML', 'couverty' ) ),
 				'couverty_plat_html'   => array( 'type' => 'string',  'default' => '', 'label' => __( 'Plat (HTML)', 'couverty' ), 'description' => __( 'Idem, pour le plat', 'couverty' ) ),
 				'couverty_dessert_html' => array( 'type' => 'string', 'default' => '', 'label' => __( 'Dessert (HTML)', 'couverty' ), 'description' => __( 'Idem, pour le dessert', 'couverty' ) ),
-				'couverty_prix'        => array( 'type' => 'string',  'default' => '', 'label' => __( 'Prix', 'couverty' ), 'description' => __( 'Formatted price, e.g. CHF 18.-', 'couverty' ) ),
+				'couverty_prix'        => array( 'type' => 'string',  'default' => '', 'label' => __( 'Prix', 'couverty' ), 'description' => __( 'Formatted price, e.g. 18.-', 'couverty' ) ),
 				'couverty_external_id' => array( 'type' => 'string',  'default' => '' ),
 			),
 			'couverty_evenement' => array(
@@ -263,9 +265,13 @@ class Couverty_Sync {
 				);
 				if ( 'string' === $config['type'] ) {
 					// Les champs HTML ne gardent que la balise du « ou » ; sanitize_text_field la retirerait.
-					$args['sanitize_callback'] = '_html' === substr( $key, -5 )
-						? array( __CLASS__, 'sanitize_alternatives_html' )
-						: 'sanitize_text_field';
+					if ( '_html' === substr( $key, -5 ) ) {
+						$args['sanitize_callback'] = array( __CLASS__, 'sanitize_alternatives_html' );
+					} elseif ( '_url' === substr( $key, -4 ) ) {
+						$args['sanitize_callback'] = 'esc_url_raw';
+					} else {
+						$args['sanitize_callback'] = 'sanitize_text_field';
+					}
 				}
 				if ( ! empty( $config['label'] ) ) {
 					$args['label'] = $config['label'];
@@ -296,28 +302,30 @@ class Couverty_Sync {
 
 		$api = Couverty::get_instance()->get_api();
 
-		// Smart polling: check if menu data has changed before doing a full sync.
-		if ( ! $force ) {
-			$restaurant = $api->get_restaurant_info();
-			if ( is_array( $restaurant ) ) {
-				update_option( 'couverty_restaurant_data', $restaurant, false );
-			}
-
-			$remote_updated = isset( $restaurant['menuUpdatedAt'] ) ? $restaurant['menuUpdatedAt'] : null;
-			$local_updated  = get_option( 'couverty_menu_updated_at', '' );
-
-			if ( $remote_updated && $remote_updated === $local_updated ) {
-				// Data hasn't changed — skip full sync.
-				$this->save_sync_status( true, __( 'Aucun changement détecté, synchronisation ignorée.', 'couverty' ) );
-				update_option( 'couverty_last_sync', current_time( 'mysql', true ), false );
-				return array( 'success' => true, 'skipped' => true );
-			}
+		// Lue à chaque passage : la fiche du restaurant porte le slug, dont les
+		// événements ont besoin, et `menuUpdatedAt`, qui dit si la carte a changé.
+		$restaurant = $api->get_restaurant_info( true );
+		if ( is_array( $restaurant ) ) {
+			update_option( 'couverty_restaurant_data', $restaurant, true );
 		}
 
-		$api->clear_cache();
+		$slug           = ! empty( $restaurant['slug'] ) ? $restaurant['slug'] : $settings['slug'];
+		$remote_updated = isset( $restaurant['menuUpdatedAt'] ) ? $restaurant['menuUpdatedAt'] : null;
 
-		// Single API call for all menu data.
-		$menu = $api->get_menu( 'all' );
+		if ( ! $force && $remote_updated && get_option( 'couverty_menu_updated_at', '' ) === $remote_updated ) {
+			// La carte n'a pas bougé. Les événements n'ont pas de marqueur de
+			// changement : ils sont relus à chaque passage, sinon un événement
+			// créé ou passé attendrait la prochaine modification de la carte.
+			$this->sync_evenements( $api, $slug );
+
+			$this->save_sync_status( true, __( 'Aucun changement détecté, synchronisation ignorée.', 'couverty' ) );
+			update_option( 'couverty_last_sync', current_time( 'mysql', true ), false );
+			return array( 'success' => true, 'skipped' => true );
+		}
+
+		// Demandée à l'API sans passer par le cache, qui n'est remplacé qu'en cas de
+		// réponse valide : une panne laisse aux pages la dernière carte connue.
+		$menu = $api->get_menu( 'all', true );
 
 		if ( ! is_array( $menu ) ) {
 			$error = $api->get_last_error_message();
@@ -337,35 +345,64 @@ class Couverty_Sync {
 		if ( isset( $menu['boissons'] ) ) {
 			$counts['boissons'] = $this->sync_boissons( $menu['boissons'] );
 		}
-		if ( isset( $menu['menuSemaine'] ) ) {
-			$counts['menus'] = $this->sync_menu_du_jour( $menu['menuSemaine'] );
+
+		// Une réponse valide sans `menuSemaine` veut dire « aucun menu du jour » :
+		// les fiches restantes doivent partir, pas rester affichées.
+		$counts['menus'] = $this->sync_menu_du_jour( isset( $menu['menuSemaine'] ) ? $menu['menuSemaine'] : array() );
+
+		$counts['evenements'] = $this->sync_evenements( $api, $slug );
+
+		if ( $remote_updated ) {
+			update_option( 'couverty_menu_updated_at', $remote_updated, false );
 		}
 
-		// Evenements — separate endpoint, needs slug.
-		$restaurant_cached = get_option( 'couverty_restaurant_data', array() );
-		$slug              = isset( $restaurant_cached['slug'] ) ? $restaurant_cached['slug'] : '';
-		if ( $slug ) {
-			$counts['evenements'] = $this->sync_evenements( $api, $slug );
-		}
-
-		// Restaurant info → wp_options (fetch fresh if forced, reuse if already fetched).
-		if ( $force ) {
-			$restaurant = $api->get_restaurant_info();
-			if ( is_array( $restaurant ) ) {
-				update_option( 'couverty_restaurant_data', $restaurant, false );
-			}
-		}
-
-		// Store remote menuUpdatedAt so next cron can compare.
-		$restaurant = get_option( 'couverty_restaurant_data', array() );
-		if ( isset( $restaurant['menuUpdatedAt'] ) ) {
-			update_option( 'couverty_menu_updated_at', $restaurant['menuUpdatedAt'], false );
-		}
-
-		update_option( 'couverty_last_sync', current_time( 'mysql' ), false );
+		// En GMT, comme save_sync_status() : l'écran d'admin le compare à time().
+		update_option( 'couverty_last_sync', current_time( 'mysql', true ), false );
 		$this->save_sync_status( true, '', $counts );
 
+		// Sans `menuUpdatedAt` (carte jamais modifiée), chaque passage planifié arrive
+		// ici : rien n'a pu changer, le cache de page reste en place.
+		if ( $force || $remote_updated ) {
+			$this->purge_page_caches();
+		}
+
+		/**
+		 * Fires after Couverty data was copied into WordPress.
+		 *
+		 * @param array $counts Synced items: plats, boissons, menus, evenements.
+		 */
+		do_action( 'couverty_synced', $counts );
+
 		return array( 'success' => true, 'counts' => $counts );
+	}
+
+	/**
+	 * Vide le cache de page des extensions courantes après une synchronisation.
+	 *
+	 * Sans cela, une page mise en cache garde l'ancienne carte jusqu'à son
+	 * expiration. Chaque appel est l'API publique de l'extension et ne fait rien
+	 * quand elle est absente. À désactiver avec
+	 * `add_filter( 'couverty_purge_page_cache', '__return_false' )`.
+	 */
+	private function purge_page_caches() {
+		if ( ! apply_filters( 'couverty_purge_page_cache', true ) ) {
+			return;
+		}
+
+		if ( function_exists( 'rocket_clean_domain' ) ) {
+			rocket_clean_domain(); // WP Rocket.
+		}
+		if ( function_exists( 'w3tc_flush_posts' ) ) {
+			w3tc_flush_posts(); // W3 Total Cache.
+		}
+		if ( function_exists( 'wp_cache_clear_cache' ) ) {
+			wp_cache_clear_cache(); // WP Super Cache.
+		}
+		if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
+			sg_cachepress_purge_cache(); // SiteGround Optimizer.
+		}
+
+		do_action( 'litespeed_purge_all' ); // LiteSpeed Cache.
 	}
 
 	/**
@@ -397,13 +434,15 @@ class Couverty_Sync {
 		}
 
 		$synced_ids = array();
+		$term_ids   = array();
 
 		foreach ( $data['categories'] as $category ) {
-			$term_id  = $this->get_or_create_term( $category, 'couverty_cat_plat' );
-			$cat_plats = isset( $category['plats'] ) ? $category['plats'] : array();
+			$term_id    = $this->get_or_create_term( $category, 'couverty_cat_plat' );
+			$term_ids[] = $term_id;
+			$cat_plats  = isset( $category['plats'] ) && is_array( $category['plats'] ) ? $category['plats'] : array();
 
 			foreach ( $cat_plats as $plat ) {
-				$prix = $this->resolve_prix( $plat );
+				$prix = couverty_item_prices( $plat, $category );
 
 				$post_id = $this->upsert(
 					'couverty_plat',
@@ -416,6 +455,7 @@ class Couverty_Sync {
 					),
 					array(
 						'couverty_prix'       => $prix,
+						'couverty_prix_libelles' => couverty_price_labels( $category ),
 						'couverty_image_url'  => isset( $plat['imageUrl'] ) ? $plat['imageUrl'] : '',
 						'couverty_vegetarien'     => ! empty( $plat['vegetarien'] ) ? '1' : '0',
 						'couverty_vegan'          => ! empty( $plat['vegan'] ) ? '1' : '0',
@@ -436,10 +476,10 @@ class Couverty_Sync {
 			}
 		}
 
-		// Only cleanup if we actually synced data — avoid wiping everything on empty API response.
-		if ( ! empty( $synced_ids ) ) {
-			$this->cleanup( 'couverty_plat', $synced_ids );
-		}
+		// La liste vient d'une réponse valide : vide, elle veut dire que la carte a
+		// été vidée dans Couverty. Une panne n'arrive jamais jusqu'ici (voir sync()).
+		$this->cleanup( 'couverty_plat', $synced_ids );
+		$this->cleanup_terms( 'couverty_cat_plat', $term_ids );
 
 		return count( $synced_ids );
 	}
@@ -456,13 +496,15 @@ class Couverty_Sync {
 		}
 
 		$synced_ids = array();
+		$term_ids   = array();
 
 		foreach ( $data['categories'] as $category ) {
 			$term_id      = $this->get_or_create_term( $category, 'couverty_cat_boisson' );
-			$cat_boissons = isset( $category['boissons'] ) ? $category['boissons'] : array();
+			$term_ids[]   = $term_id;
+			$cat_boissons = isset( $category['boissons'] ) && is_array( $category['boissons'] ) ? $category['boissons'] : array();
 
 			foreach ( $cat_boissons as $boisson ) {
-				$prix = $this->resolve_prix( $boisson );
+				$prix = couverty_item_prices( $boisson, $category );
 
 				$post_id = $this->upsert(
 					'couverty_boisson',
@@ -475,6 +517,7 @@ class Couverty_Sync {
 					),
 					array(
 						'couverty_prix'   => $prix,
+						'couverty_prix_libelles' => couverty_price_labels( $category ),
 						'couverty_volume' => isset( $boisson['volume'] ) ? $boisson['volume'] : '',
 						'couverty_region'         => isset( $boisson['region'] ) ? $boisson['region'] : '',
 						'couverty_annee'          => isset( $boisson['annee'] ) ? (int) $boisson['annee'] : 0,
@@ -492,9 +535,8 @@ class Couverty_Sync {
 			}
 		}
 
-		if ( ! empty( $synced_ids ) ) {
-			$this->cleanup( 'couverty_boisson', $synced_ids );
-		}
+		$this->cleanup( 'couverty_boisson', $synced_ids );
+		$this->cleanup_terms( 'couverty_cat_boisson', $term_ids );
 
 		return count( $synced_ids );
 	}
@@ -506,17 +548,16 @@ class Couverty_Sync {
 	 * @return int Number of synced items.
 	 */
 	private function sync_menu_du_jour( $data ) {
-		if ( ! isset( $data['menus'] ) || ! is_array( $data['menus'] ) ) {
-			return 0;
-		}
-
+		$menus      = isset( $data['menus'] ) && is_array( $data['menus'] ) ? $data['menus'] : array();
 		$synced_ids = array();
-		$day_names  = $this->get_day_names();
+		$day_names  = couverty_day_labels();
 
-		foreach ( $data['menus'] as $menu ) {
+		// L'API n'envoie que les menus du mode en cours : celui de la semaine
+		// (jour 0) ou ceux des jours.
+		foreach ( $menus as $menu ) {
 			$jour       = isset( $menu['jour'] ) ? (int) $menu['jour'] : 0;
 			$jour_label = isset( $day_names[ $jour ] ) ? $day_names[ $jour ] : (string) $jour;
-			$prix       = $this->resolve_prix( $menu );
+			$prix       = couverty_format_price( isset( $menu['prix'] ) ? $menu['prix'] : 0 );
 
 			$post_id = $this->upsert(
 				'couverty_menu_jour',
@@ -547,9 +588,7 @@ class Couverty_Sync {
 			}
 		}
 
-		if ( ! empty( $synced_ids ) ) {
-			$this->cleanup( 'couverty_menu_jour', $synced_ids );
-		}
+		$this->cleanup( 'couverty_menu_jour', $synced_ids );
 
 		return count( $synced_ids );
 	}
@@ -594,6 +633,10 @@ class Couverty_Sync {
 	 * @return int Number of synced items.
 	 */
 	private function sync_evenements( $api, $slug ) {
+		if ( ! $slug ) {
+			return 0;
+		}
+
 		$response = $api->get_events( $slug );
 
 		if ( ! is_array( $response ) || ! isset( $response['events'] ) || ! is_array( $response['events'] ) ) {
@@ -604,9 +647,6 @@ class Couverty_Sync {
 
 		foreach ( $response['events'] as $event ) {
 			$event_id = isset( $event['id'] ) ? $event['id'] : '';
-			if ( empty( $event_id ) ) {
-				continue;
-			}
 
 			$post_id = $this->upsert(
 				'couverty_evenement',
@@ -637,51 +677,6 @@ class Couverty_Sync {
 	// ─── Helpers ────────────────────────────────────────────────────
 
 	/**
-	 * Resolve formatted price string from API item data.
-	 * Uses prixAffichage if provided, otherwise builds from prix/prix2/prix3.
-	 *
-	 * @param array $item API item with prix, prix2, prix3, prixAffichage keys.
-	 * @return string e.g. "CHF 18.-" or "CHF 18.- / CHF 28.-"
-	 */
-	private function resolve_prix( $item ) {
-		if ( ! empty( $item['prixAffichage'] ) ) {
-			return $item['prixAffichage'];
-		}
-
-		$prix  = isset( $item['prix'] ) ? (float) $item['prix'] : 0;
-		if ( $prix <= 0 ) {
-			return '';
-		}
-
-		$parts = array( $this->format_chf( $prix ) );
-
-		$prix2 = isset( $item['prix2'] ) ? (float) $item['prix2'] : 0;
-		if ( $prix2 > 0 ) {
-			$parts[] = $this->format_chf( $prix2 );
-		}
-
-		$prix3 = isset( $item['prix3'] ) ? (float) $item['prix3'] : 0;
-		if ( $prix3 > 0 ) {
-			$parts[] = $this->format_chf( $prix3 );
-		}
-
-		return implode( ' / ', $parts );
-	}
-
-	/**
-	 * Format amount in Swiss CHF notation.
-	 *
-	 * @param float $amount Price amount.
-	 * @return string e.g. "CHF 18.-" or "CHF 18.50"
-	 */
-	private function format_chf( $amount ) {
-		if ( floor( $amount ) == $amount ) {
-			return 'CHF ' . number_format( $amount, 0, '.', '' ) . '.-';
-		}
-		return 'CHF ' . number_format( $amount, 2, '.', '' );
-	}
-
-	/**
 	 * Insert or update a post by external ID
 	 *
 	 * @param string $post_type   Post type.
@@ -691,35 +686,51 @@ class Couverty_Sync {
 	 * @return int Post ID or 0 on failure.
 	 */
 	private function upsert( $post_type, $external_id, $args, $meta = array() ) {
-		$args['post_type'] = $post_type;
+		$external_id = (string) $external_id;
 
-		// Find existing post by external ID.
+		// Sans identifiant, la recherche ci-dessous trouverait n'importe quelle fiche.
+		if ( '' === $external_id ) {
+			return 0;
+		}
+
+		// Texte brut, toujours : WordPress ne filtre le HTML à l'enregistrement que
+		// pour les comptes sans « unfiltered_html », et the_content exécute les shortcodes.
+		$args['post_type']    = $post_type;
+		$args['post_title']   = sanitize_text_field( $args['post_title'] );
+		$args['post_content'] = strip_shortcodes( sanitize_textarea_field( $args['post_content'] ) );
+
 		$existing = get_posts( array(
 			'post_type'      => $post_type,
 			'meta_key'       => 'couverty_external_id',
 			'meta_value'     => $external_id,
 			'posts_per_page' => 1,
 			'post_status'    => 'any',
-			'fields'         => 'ids',
 		) );
 
-		if ( ! empty( $existing ) ) {
-			$args['ID'] = $existing[0];
-			wp_update_post( $args );
-			$post_id = $existing[0];
+		if ( ! $existing ) {
+			$post_id = wp_insert_post( wp_slash( $args ) );
 		} else {
-			$post_id = wp_insert_post( $args );
+			$post_id = $existing[0]->ID;
+
+			// Une fiche inchangée n'est pas réécrite : la synchro passe toutes les
+			// 30 minutes, et chaque écriture réveille les extensions accrochées à save_post.
+			foreach ( array( 'post_title', 'post_content', 'post_status', 'menu_order' ) as $field ) {
+				if ( isset( $args[ $field ] ) && (string) $existing[0]->$field !== (string) $args[ $field ] ) {
+					$args['ID'] = $post_id;
+					wp_update_post( wp_slash( $args ) );
+					break;
+				}
+			}
 		}
 
 		if ( is_wp_error( $post_id ) || ! $post_id ) {
 			return 0;
 		}
 
-		// Always store the external ID.
 		$meta['couverty_external_id'] = $external_id;
 
 		foreach ( $meta as $key => $value ) {
-			update_post_meta( $post_id, $key, $value );
+			update_post_meta( $post_id, $key, wp_slash( $value ) );
 		}
 
 		return $post_id;
@@ -749,77 +760,105 @@ class Couverty_Sync {
 	/**
 	 * Get or create a taxonomy term from a category array
 	 *
-	 * @param array  $category Category data with 'nom' and optional 'description'.
+	 * Le terme est retrouvé par l'identifiant Couverty de la catégorie, pas par son
+	 * nom : deux sous-catégories « Rouges » rangées sous deux catégories différentes
+	 * gardent chacune la leur, et une catégorie renommée garde ses fiches.
+	 *
+	 * @param array  $category Category data with 'id', 'nom' and optional 'description'.
 	 * @param string $taxonomy Taxonomy slug.
 	 * @return int Term ID or 0.
 	 */
 	private function get_or_create_term( $category, $taxonomy ) {
-		$name = isset( $category['nom'] ) ? $category['nom'] : '';
+		$name        = isset( $category['nom'] ) ? sanitize_text_field( (string) $category['nom'] ) : '';
+		$external_id = isset( $category['id'] ) ? (string) $category['id'] : '';
 
-		if ( empty( $name ) ) {
+		if ( '' === $name || '' === $external_id ) {
 			return 0;
 		}
 
-		$term = term_exists( $name, $taxonomy );
+		$description = isset( $category['description'] ) ? sanitize_textarea_field( (string) $category['description'] ) : '';
 
-		if ( ! $term ) {
-			$term = wp_insert_term( $name, $taxonomy, array(
-				'description' => isset( $category['description'] ) ? $category['description'] : '',
-			) );
+		$known = get_terms( array(
+			'taxonomy'   => $taxonomy,
+			'hide_empty' => false,
+			'number'     => 1,
+			'meta_key'   => 'couverty_external_id',
+			'meta_value' => $external_id,
+		) );
+
+		if ( is_array( $known ) && $known ) {
+			$term = $known[0];
+
+			if ( $term->name !== $name || $term->description !== $description ) {
+				wp_update_term( $term->term_id, $taxonomy, wp_slash( array( 'name' => $name, 'description' => $description ) ) );
+			}
+
+			return (int) $term->term_id;
 		}
 
-		if ( is_wp_error( $term ) ) {
-			return 0;
+		$args = array( 'description' => $description );
+
+		// Un terme créé avant la 1.13.2 n'a pas d'identifiant : la première catégorie
+		// de ce nom le reprend. S'il appartient déjà à une autre catégorie, celle-ci
+		// reçoit le sien, avec un slug distinct sans lequel WordPress le refuserait.
+		$existing = term_exists( $name, $taxonomy );
+		$term_id  = is_array( $existing ) ? (int) $existing['term_id'] : (int) $existing;
+
+		if ( $term_id && '' !== (string) get_term_meta( $term_id, 'couverty_external_id', true ) ) {
+			$term_id      = 0;
+			$args['slug'] = sanitize_title( $name . '-' . $external_id );
 		}
 
-		return is_array( $term ) ? (int) $term['term_id'] : (int) $term;
+		if ( ! $term_id ) {
+			$created = wp_insert_term( wp_slash( $name ), $taxonomy, wp_slash( $args ) );
+
+			if ( is_wp_error( $created ) ) {
+				return 0;
+			}
+
+			$term_id = (int) $created['term_id'];
+		}
+
+		update_term_meta( $term_id, 'couverty_external_id', $external_id );
+
+		return $term_id;
 	}
 
 	/**
-	 * Day number to French name mapping
+	 * Delete the categories that were not part of the latest sync
 	 *
-	 * @return array
+	 * @param string $taxonomy Taxonomy slug.
+	 * @param array  $keep_ids Term IDs to keep.
 	 */
-	private function get_day_names() {
-		return array(
-			0 => __( 'Menu de la semaine', 'couverty' ),
-			1 => __( 'Lundi', 'couverty' ),
-			2 => __( 'Mardi', 'couverty' ),
-			3 => __( 'Mercredi', 'couverty' ),
-			4 => __( 'Jeudi', 'couverty' ),
-			5 => __( 'Vendredi', 'couverty' ),
-			6 => __( 'Samedi', 'couverty' ),
-			7 => __( 'Dimanche', 'couverty' ),
-		);
+	private function cleanup_terms( $taxonomy, $keep_ids ) {
+		$all = get_terms( array(
+			'taxonomy'   => $taxonomy,
+			'hide_empty' => false,
+			'fields'     => 'ids',
+		) );
+
+		foreach ( array_diff( $all, $keep_ids ) as $term_id ) {
+			wp_delete_term( (int) $term_id, $taxonomy );
+		}
 	}
 
 	/**
 	 * Delete all synced CPT data (for uninstall)
 	 */
 	public static function delete_all_data() {
-		$types = array( 'couverty_plat', 'couverty_boisson', 'couverty_menu_jour', 'couverty_evenement' );
+		// À la désinstallation le plugin n'est pas chargé : sans ses taxonomies,
+		// get_terms() renvoie une erreur et les catégories resteraient en base.
+		$sync = new self();
+		$sync->register_content_types();
 
-		foreach ( $types as $type ) {
-			$posts = get_posts( array(
-				'post_type'      => $type,
-				'posts_per_page' => -1,
-				'post_status'    => 'any',
-				'fields'         => 'ids',
-			) );
-			foreach ( $posts as $post_id ) {
-				wp_delete_post( $post_id, true );
-			}
+		foreach ( self::POST_TYPES as $type ) {
+			$sync->cleanup( $type, array() );
 		}
 
-		// Delete taxonomy terms.
-		$taxonomies = array( 'couverty_cat_plat', 'couverty_cat_boisson' );
-		foreach ( $taxonomies as $tax ) {
-			$terms = get_terms( array( 'taxonomy' => $tax, 'hide_empty' => false, 'fields' => 'ids' ) );
-			if ( is_array( $terms ) ) {
-				foreach ( $terms as $term_id ) {
-					wp_delete_term( $term_id, $tax );
-				}
-			}
+		foreach ( array( 'couverty_cat_plat', 'couverty_cat_boisson' ) as $taxonomy ) {
+			$sync->cleanup_terms( $taxonomy, array() );
+			// Cache de hiérarchie que WordPress réécrit pendant la suppression des termes.
+			delete_option( $taxonomy . '_children' );
 		}
 
 		delete_option( 'couverty_restaurant_data' );

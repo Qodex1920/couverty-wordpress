@@ -67,6 +67,11 @@ if ( $has_images && 'list' === $layout ) {
 				<p class="couverty-category__description"><?php echo esc_html( $category['description'] ); ?></p>
 			<?php endif; ?>
 
+			<?php $price_labels = $show_prices ? couverty_price_labels( $category ) : ''; ?>
+			<?php if ( '' !== $price_labels ) : ?>
+				<p class="couverty-category__price-labels"><?php echo esc_html( $price_labels ); ?></p>
+			<?php endif; ?>
+
 			<div class="couverty-category__items">
 				<?php foreach ( $category['plats'] ?? [] as $plat ) : ?>
 					<div class="couverty-plat">
@@ -83,7 +88,7 @@ if ( $has_images && 'list' === $layout ) {
 							<div class="couverty-plat__name-wrapper">
 								<span class="couverty-plat__name"><?php echo esc_html( $plat['nom'] ?? '' ); ?></span>
 								<?php if ( 'list' === $layout && $show_images && isset( $plat['imageUrl'] ) && $plat['imageUrl'] ) : ?>
-									<button class="couverty-plat__image-btn" data-src="<?php echo esc_attr( $plat['imageUrl'] ); ?>" data-alt="<?php echo esc_attr( $plat['nom'] ?? '' ); ?>" aria-label="<?php esc_attr_e( 'Voir la photo du plat', 'couverty' ); ?>">
+									<button class="couverty-plat__image-btn" data-src="<?php echo esc_url( $plat['imageUrl'] ); ?>" data-alt="<?php echo esc_attr( $plat['nom'] ?? '' ); ?>" aria-label="<?php esc_attr_e( 'Voir la photo du plat', 'couverty' ); ?>">
 										<svg class="couverty-plat__image-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
 											<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
 											<circle cx="12" cy="12" r="3"></circle>
@@ -91,14 +96,9 @@ if ( $has_images && 'list' === $layout ) {
 									</button>
 								<?php endif; ?>
 							</div>
-							<?php if ( $show_prices && isset( $plat['prix'] ) ) : ?>
-								<span class="couverty-plat__price">
-									<?php if ( ! empty( $plat['prixAffichage'] ) ) : ?>
-										<?php echo esc_html( $plat['prixAffichage'] ); ?>
-									<?php else : ?>
-										<?php echo esc_html( number_format( (float) $plat['prix'], 2, '.', '' ) ); ?>
-									<?php endif; ?>
-								</span>
+							<?php $prices = $show_prices ? couverty_item_prices( $plat, $category ) : ''; ?>
+							<?php if ( '' !== $prices ) : ?>
+								<span class="couverty-plat__price"><?php echo esc_html( $prices ); ?></span>
 							<?php endif; ?>
 						</div>
 

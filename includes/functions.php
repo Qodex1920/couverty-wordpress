@@ -23,6 +23,94 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Price of a dish, a drink or a menu, written the way Couverty writes it on
+ * every surface: "25.-" for a round amount, "4.50" otherwise, never a currency
+ * (a menu is in one currency: repeating it on each line says nothing).
+ *
+ * @param float|int|string|null $amount Amount.
+ * @return string Empty when the amount is missing or not above zero.
+ */
+function couverty_format_price( $amount ) {
+	$amount = (float) $amount;
+
+	if ( $amount <= 0 ) {
+		return '';
+	}
+
+	return floor( $amount ) === $amount
+		? number_format( $amount, 0, '.', '' ) . '.-'
+		: number_format( $amount, 2, '.', '' );
+}
+
+/**
+ * Name of a menu du jour's day, by its number: 1 (Monday) to 7 (Sunday), and
+ * 0 for the single menu served all week.
+ *
+ * @return string[]
+ */
+function couverty_day_labels() {
+	return array(
+		0 => __( 'Cette semaine', 'couverty' ),
+		1 => __( 'Lundi', 'couverty' ),
+		2 => __( 'Mardi', 'couverty' ),
+		3 => __( 'Mercredi', 'couverty' ),
+		4 => __( 'Jeudi', 'couverty' ),
+		5 => __( 'Vendredi', 'couverty' ),
+		6 => __( 'Samedi', 'couverty' ),
+		7 => __( 'Dimanche', 'couverty' ),
+	);
+}
+
+/**
+ * Labels of a category's price columns, e.g. "Verre / Bouteille".
+ *
+ * @param array $category Category from the API (nombrePrix, prixLabels).
+ * @return string Empty when the category has a single price or no label.
+ */
+function couverty_price_labels( $category ) {
+	$count  = isset( $category['nombrePrix'] ) ? (int) $category['nombrePrix'] : 1;
+	$labels = isset( $category['prixLabels'] ) && is_array( $category['prixLabels'] ) ? $category['prixLabels'] : array();
+
+	if ( $count < 2 || ! array_filter( $labels ) ) {
+		return '';
+	}
+
+	$columns = array();
+	for ( $i = 0; $i < min( $count, 3 ); $i++ ) {
+		$columns[] = isset( $labels[ $i ] ) ? trim( (string) $labels[ $i ] ) : '';
+	}
+
+	return implode( ' / ', $columns );
+}
+
+/**
+ * Prices of a dish or a drink, as shown on its line.
+ *
+ * Under labelled columns, every column is written, an empty one as a dash, so
+ * that each amount stays under its label: a wine sold by the bottle only reads
+ * "– / 42.-" under "Verre / Bouteille", not a bare "42.-".
+ *
+ * @param array $item     Dish or drink from the API (prix, prix2, prix3, prixAffichage).
+ * @param array $category Its category (nombrePrix, prixLabels), when the prices sit under its labels.
+ * @return string Empty when no price is set.
+ */
+function couverty_item_prices( $item, $category = array() ) {
+	if ( '' === couverty_price_labels( $category ) ) {
+		return ! empty( $item['prixAffichage'] )
+			? (string) $item['prixAffichage']
+			: couverty_format_price( isset( $item['prix'] ) ? $item['prix'] : 0 );
+	}
+
+	$columns = array();
+	foreach ( array_slice( array( 'prix', 'prix2', 'prix3' ), 0, (int) $category['nombrePrix'] ) as $key ) {
+		$price     = couverty_format_price( isset( $item[ $key ] ) ? $item[ $key ] : 0 );
+		$columns[] = '' !== $price ? $price : '–';
+	}
+
+	return array_diff( $columns, array( '–' ) ) ? implode( ' / ', $columns ) : '';
+}
+
+/**
  * Get menu (plats) data from Couverty API
  *
  * Returns an array with:
@@ -52,7 +140,7 @@ function couverty_get_menu() {
 		return null;
 	}
 
-	$response = $api->get_menu( 'plats' );
+	$response = $api->get_menu();
 
 	if ( ! $response || ! isset( $response['plats'] ) ) {
 		return null;
@@ -88,7 +176,7 @@ function couverty_get_boissons() {
 		return null;
 	}
 
-	$response = $api->get_menu( 'boissons' );
+	$response = $api->get_menu();
 
 	if ( ! $response || ! isset( $response['boissons'] ) ) {
 		return null;
@@ -122,7 +210,7 @@ function couverty_get_menu_du_jour() {
 		return null;
 	}
 
-	$response = $api->get_menu( 'all' );
+	$response = $api->get_menu();
 
 	if ( ! $response || ! isset( $response['menuSemaine'] ) ) {
 		return null;

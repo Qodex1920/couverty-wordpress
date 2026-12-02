@@ -39,7 +39,7 @@ class Couverty_Shortcodes {
 		}
 
 		$api      = Couverty::get_instance()->get_api();
-		$response = $api->get_menu( 'plats' );
+		$response = $api->get_menu();
 
 		if ( ! $response || ! isset( $response['plats']['categories'] ) ) {
 			return $this->data_error( $api, __( 'la carte des plats', 'couverty' ) );
@@ -71,7 +71,7 @@ class Couverty_Shortcodes {
 		}
 
 		$api      = Couverty::get_instance()->get_api();
-		$response = $api->get_menu( 'boissons' );
+		$response = $api->get_menu();
 
 		if ( ! $response || ! isset( $response['boissons']['categories'] ) ) {
 			return $this->data_error( $api, __( 'la carte des boissons', 'couverty' ) );
@@ -111,7 +111,7 @@ class Couverty_Shortcodes {
 		}
 
 		$api      = Couverty::get_instance()->get_api();
-		$response = $api->get_menu( 'all' );
+		$response = $api->get_menu();
 
 		if ( ! $response || empty( $response['menuSemaine']['menus'] ) ) {
 			return $this->data_error( $api, __( 'le menu du jour', 'couverty' ) );
@@ -188,7 +188,7 @@ class Couverty_Shortcodes {
 
 		return $this->notice(
 			__( 'Couverty n\'est pas encore connecté.', 'couverty' ),
-			__( 'Ajoutez votre clé API dans Réglages → Couverty, puis cliquez sur « Connecter ».', 'couverty' )
+			__( 'Ajoutez votre clé API dans le menu Couverty, puis cliquez sur « Connecter ».', 'couverty' )
 		);
 	}
 

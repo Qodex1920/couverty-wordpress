@@ -16,6 +16,10 @@ delete_option( 'couverty_settings' );
 delete_option( 'couverty_version' );
 delete_option( 'couverty_sync_status' );
 delete_option( 'couverty_menu_updated_at' );
+delete_option( 'couverty_example_pages' );
+
+// State kept by the update checker.
+delete_site_option( 'external_updates-couverty' );
 
 // Clear all transients.
 global $wpdb;

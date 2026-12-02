@@ -4,7 +4,7 @@ Tags: restaurant, menu, réservation, booking, food
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.13.1
+Stable tag: 1.13.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ Le plugin officiel Couverty affiche le menu de votre restaurant, la carte des bo
 * Pages Carte, Menu du jour, Boissons et Réservation créées en un clic
 * 4 blocs WordPress et 4 shortcodes équivalents
 * Synchronisation automatique des données dans des types de contenu WordPress, utilisables par tous les constructeurs de pages
-* Cache local : le site continue d'afficher vos données même si l'API est momentanément injoignable
+* Cache local : le site continue d'afficher la dernière carte reçue, jusqu'à une semaine, si l'API est injoignable
 * Bouton de réservation flottant configurable
 * Réservations transmises à Google Tag Manager et Google Analytics 4 (événement `booking_created`, le même que Zenchef), pour mesurer vos conversions publicitaires
 * API REST et fonctions PHP pour les intégrations sur mesure
@@ -53,7 +53,7 @@ Oui, le plugin nécessite un compte Couverty actif avec un abonnement incluant l
 Non. Les données sont mises en cache localement (transients WordPress, 10 minutes par défaut) et copiées dans des types de contenu WordPress toutes les 30 minutes. Les pages sont servies depuis votre base de données, pas depuis l'API.
 
 = Que se passe-t-il si l'API Couverty est indisponible ? =
-Vos contenus déjà synchronisés restent affichés. Le plugin attend une minute avant de retenter un appel, pour ne jamais ralentir vos pages.
+Votre site continue d'afficher la dernière carte reçue, jusqu'à une semaine. Le plugin attend une minute avant de retenter un appel, pour ne pas ralentir vos pages.
 
 = Puis-je personnaliser l'apparence ? =
 Oui. Les classes CSS sont préfixées (`couverty-*`) et les couleurs, espacements et arrondis passent par des variables CSS. Ajoutez ce bloc dans Apparence → Personnaliser → CSS additionnel :
@@ -75,11 +75,28 @@ Ajoutez `add_filter( 'couverty_enqueue_public_styles', '__return_false' );` puis
 
 == Changelog ==
 
+= 1.13.2 =
+* Mise à jour : la version 1.13.1 n'était pas proposée aux sites déjà en 1.13.0. Celle-ci l'est, et reprend ses changements
+* API injoignable : la carte, les boissons et le menu du jour restent affichés avec les dernières données reçues, au lieu de disparaître une fois le cache expiré
+* Bouton flottant : sans texte personnalisé, il reprend le libellé du widget, traduit dans la langue du visiteur (« Réserver une table » sur ordinateur, « Réserver » sur téléphone). Un texte saisi dans les réglages reste prioritaire
+* Éditeur : les blocs Menu, Boissons et Menu du jour se sélectionnent de nouveau au clic
+* Synchronisation : les événements sont relus à chaque passage, même quand la carte n'a pas changé, et dès la première connexion
+* Synchronisation : une liste vidée dans Couverty (plus aucun menu du jour, par exemple) est vidée aussi dans WordPress, et le menu unique de la semaine ne se mélange plus aux menus par jour
+* Synchronisation : deux catégories de même nom gardent chacune leurs fiches, et une catégorie supprimée dans Couverty disparaît de WordPress
+* Cartes à plusieurs prix : les libellés des colonnes (« Verre / Bouteille ») s'affichent au-dessus des prix, et une colonne vide est marquée d'un tiret. Pour les constructeurs de pages, le champ `couverty_prix` suit le même format et un nouveau champ `couverty_prix_libelles` donne les libellés
+* Menu unique de la semaine : sa carte s'intitule « Cette semaine », comme dans Couverty
+* Prix du menu du jour écrits comme ceux de la carte : « 26.- » au lieu de « CHF 26.00 ». Le champ `couverty_prix` des menus du jour perd lui aussi son « CHF »
+* Quand la carte change, le cache de page est vidé (WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, SiteGround Optimizer). Pour l'empêcher : `add_filter( 'couverty_purge_page_cache', '__return_false' );`
+* Sécurité : les textes venus de Couverty sont enregistrés en texte brut dans les types de contenu, quel que soit le compte qui lance la synchronisation
+* Réglages : la date de dernière synchronisation est juste sur les sites qui ne sont pas à l'heure UTC, et l'aide ne recommande plus le bloc Boucle de requête, qui ne propose pas ces types de contenu
+* Désinstallation : les catégories et les derniers réglages du plugin sont supprimés eux aussi
+* Données structurées : une seule fiche du restaurant par page, au nom enregistré dans Couverty
+
 = 1.13.1 =
 * Ponctuation revue dans l'administration, les titres des blocs et les messages d'erreur, en français, en allemand et en italien
 
 = 1.13.0 =
-* Widget de réservation : chaque réservation envoie l'événement `couverty_reservation` aux outils déjà installés sur votre site (Google Tag Manager, Google Analytics 4), même sans le bouton flottant. Vous pouvez ainsi compter vos réservations comme conversions Google Ads ou Meta. Ni cookie ni donnée personnelle : vos balises et votre bannière cookies s'appliquent. Guide : https://couverty.ch/docs/integration#suivi-conversions
+* Widget de réservation : chaque réservation envoie l'événement `booking_created` aux outils déjà installés sur votre site (Google Tag Manager, Google Analytics 4), même sans le bouton flottant. Vous pouvez ainsi compter vos réservations comme conversions Google Ads ou Meta. Ni cookie ni donnée personnelle : vos balises et votre bannière cookies s'appliquent. Guide : https://couverty.ch/docs/integration#suivi-conversions
 * Le widget de réservation et le bouton flottant passent par le même script Couverty : une page qui affiche les deux ne le charge qu'une fois
 * Bloc Réservation : sans réglage dans le bloc, le widget prend le style et les coins choisis dans Couverty (onglet Widget). Le bloc propose les mêmes choix que Couverty ; un style déjà choisi dans le bloc reste appliqué
 * Menu du jour : les textes encore en français sur les sites en allemand ou en italien sont traduits (« Cette semaine », Midi et Soir, « ou », options du bloc, champs pour constructeurs de pages)

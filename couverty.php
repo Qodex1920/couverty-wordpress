@@ -4,7 +4,7 @@
  * Plugin URI: https://couverty.ch
  * Update URI: https://github.com/Qodex1920/couverty-wordpress/
  * Description: Intégrez facilement le menu et les réservations de votre restaurant depuis Couverty
- * Version: 1.13.1
+ * Version: 1.13.2
  * Author: Couverty
  * Author URI: https://couverty.ch
  * License: GPL v2 or later
@@ -18,7 +18,7 @@
 defined( 'ABSPATH' ) || exit;
 
 // Define plugin constants
-define( 'COUVERTY_VERSION', '1.13.1' );
+define( 'COUVERTY_VERSION', '1.13.2' );
 define( 'COUVERTY_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'COUVERTY_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'COUVERTY_PLUGIN_FILE', __FILE__ );
@@ -85,6 +85,19 @@ add_action( 'init', function() {
 				'couverty_prix_affichage'
 			)
 		);
+	}
+
+	// Until 1.13.2 the settings screen pre-filled the floating button text with
+	// « Réserver » and saved it: every site sent it, which pinned the button to
+	// French and dropped the longer desktop label. An untouched default goes back
+	// to empty, so the widget's own translated labels apply.
+	if ( $stored && version_compare( $stored, '1.13.2', '<' ) ) {
+		$settings = get_option( 'couverty_settings', array() );
+
+		if ( 'Réserver' === ( $settings['floating_text'] ?? null ) ) {
+			$settings['floating_text'] = '';
+			update_option( 'couverty_settings', $settings );
+		}
 	}
 
 	// Force the next sync to be a full one, off the request thread.

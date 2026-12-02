@@ -73,25 +73,12 @@ class Couverty_Schema {
 	public static function menu_du_jour( $data ) {
 		$config = $data['config'] ?? array();
 		$menus  = $data['menus'] ?? array();
-		$labels = array(
-			0 => __( 'Cette semaine', 'couverty' ),
-			1 => __( 'Lundi', 'couverty' ),
-			2 => __( 'Mardi', 'couverty' ),
-			3 => __( 'Mercredi', 'couverty' ),
-			4 => __( 'Jeudi', 'couverty' ),
-			5 => __( 'Vendredi', 'couverty' ),
-			6 => __( 'Samedi', 'couverty' ),
-			7 => __( 'Dimanche', 'couverty' ),
-		);
+		$labels = couverty_day_labels();
 		$or     = ' ' . __( 'ou', 'couverty' ) . ' ';
-		$unique = ! empty( $config['menuUniqueSemaine'] );
 
 		$by_day = array();
 		foreach ( (array) $menus as $menu ) {
-			$jour = (int) ( $menu['jour'] ?? 0 );
-			if ( $unique ? 0 !== $jour : 0 === $jour ) {
-				continue;
-			}
+			$jour  = (int) ( $menu['jour'] ?? 0 );
 			$plats = self::alternatives( $menu, 'plats', 'plat' );
 			if ( ! $plats ) {
 				continue;
@@ -169,6 +156,26 @@ class Couverty_Schema {
 	}
 
 	/**
+	 * Identifiant du restaurant dans les données structurées du site.
+	 *
+	 * @return string
+	 */
+	public static function restaurant_id() {
+		return untrailingslashit( home_url() ) . '/#restaurant';
+	}
+
+	/**
+	 * Nom du restaurant : celui de Couverty une fois synchronisé, sinon le titre du site.
+	 *
+	 * @return string
+	 */
+	public static function restaurant_name() {
+		$restaurant = get_option( 'couverty_restaurant_data', array() );
+
+		return ! empty( $restaurant['name'] ) ? (string) $restaurant['name'] : get_bloginfo( 'name' );
+	}
+
+	/**
 	 * Le graphe : le restaurant (nom, adresse, téléphone connus du plugin) et son menu.
 	 *
 	 * @param string $menu_name Nom du menu.
@@ -181,11 +188,14 @@ class Couverty_Schema {
 		}
 
 		$restaurant = get_option( 'couverty_restaurant_data', array() );
-		$name       = $restaurant['name'] ?? get_bloginfo( 'name' );
+		$name       = self::restaurant_name();
 
 		$node = array(
 			'@context' => 'https://schema.org',
 			'@type'    => 'Restaurant',
+			// Même `@id` que la déclaration de réservation (Couverty::output_reservation_schema) :
+			// les deux blocs décrivent un seul restaurant au lieu de deux.
+			'@id'      => self::restaurant_id(),
 			'name'     => $name,
 			'url'      => home_url( '/' ),
 			'hasMenu'  => array(
@@ -210,6 +220,16 @@ class Couverty_Schema {
 			$node['telephone'] = $restaurant['contact']['telephone'];
 		}
 
+		return self::json_ld( $node );
+	}
+
+	/**
+	 * Balise JSON-LD d'un nœud.
+	 *
+	 * @param array $node Nœud schema.org.
+	 * @return string
+	 */
+	public static function json_ld( $node ) {
 		// JSON_HEX_TAG : aucun « </script> » possible dans le contenu, même saisi par le restaurateur.
 		return '<script type="application/ld+json">'
 			. wp_json_encode( $node, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES )

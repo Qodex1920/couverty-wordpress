@@ -147,7 +147,7 @@ class Couverty_REST {
 		if ( empty( $settings['api_key'] ) ) {
 			return new WP_Error(
 				'couverty_not_configured',
-				__( 'Couverty plugin is not configured. Add your API key in Settings > Couverty.', 'couverty' ),
+				__( 'Couverty plugin is not configured. Add your API key in the Couverty menu.', 'couverty' ),
 				array( 'status' => 503 )
 			);
 		}

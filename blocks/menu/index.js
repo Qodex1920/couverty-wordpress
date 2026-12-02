@@ -13,9 +13,11 @@
 		edit: function (props) {
 			var attributes = props.attributes;
 
+			// apiVersion 3 : sans useBlockProps, le bloc n'a pas d'enveloppe dans
+			// l'éditeur et ne se sélectionne pas au clic.
 			return el(
 				'div',
-				{ className: props.className },
+				wp.blockEditor.useBlockProps(),
 				el(
 					InspectorControls,
 					{},

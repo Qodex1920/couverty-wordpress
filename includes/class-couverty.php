@@ -93,8 +93,8 @@ class Couverty {
 		$schema = array(
 			'@context'            => 'https://schema.org',
 			'@type'               => 'Restaurant',
-			'@id'                 => $home . '/#restaurant',
-			'name'                => get_bloginfo( 'name' ),
+			'@id'                 => Couverty_Schema::restaurant_id(),
+			'name'                => Couverty_Schema::restaurant_name(),
 			'url'                 => $home,
 			'acceptsReservations' => $reserve_url,
 			'potentialAction'     => array(
@@ -114,10 +114,8 @@ class Couverty {
 			),
 		);
 
-		// wp_json_encode() escapes slashes, so a `</script>` in the site name
-		// cannot break out of the tag.
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo '<script type="application/ld+json">' . wp_json_encode( $schema ) . '</script>' . "\n";
+		echo Couverty_Schema::json_ld( $schema ) . "\n";
 	}
 
 	/**
@@ -236,6 +234,11 @@ class Couverty {
 			if ( ! empty( $settings['floating_text'] ) ) {
 				$args['text'] = $settings['floating_text'];
 			}
+
+			// Langue du site, comme dans le code d'intégration fourni par Couverty :
+			// celle du bouton tant que sa configuration, qui porte la langue du
+			// visiteur, n'a pas répondu. Le widget ignore une langue qu'il n'a pas.
+			$args['locale'] = substr( determine_locale(), 0, 2 );
 		}
 
 		// add_query_arg() does not encode values: a `&` or `#` in the button text
@@ -317,7 +320,9 @@ class Couverty {
 			'slug'             => '',
 			'cache_duration'   => 600,
 			'floating_enabled' => false,
-			'floating_text'    => 'Réserver',
+			// Vide : le bouton prend les libellés du widget, traduits et adaptés à
+			// l'écran (« Réserver une table » sur ordinateur, « Réserver » sur téléphone).
+			'floating_text'    => '',
 		);
 
 		$settings = get_option( 'couverty_settings', array() );

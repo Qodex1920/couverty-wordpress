@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Couverty 1.9.2\n"
 "Report-Msgid-Bugs-To: https://couverty.ch\n"
-"POT-Creation-Date: 2026-10-27T16:13:02+00:00\n"
+"POT-Creation-Date: 2026-12-02T12:44:35+00:00\n"
 "PO-Revision-Date: 2026-08-05 07:05+0000\n"
 "Last-Translator: Couverty\n"
 "Language-Team: Deutsch\n"
@@ -18,7 +18,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #. Author of the plugin
-#: couverty.php includes/class-couverty-admin.php:457
+#: couverty.php includes/class-couverty-admin.php:462
 #: includes/class-couverty-blocks.php:56 includes/class-couverty-pages.php:372
 msgid "Couverty"
 msgstr "Couverty"
@@ -86,37 +86,37 @@ msgstr "Schaltfläche aktivieren"
 msgid "Texte du bouton"
 msgstr "Beschriftung der Schaltfläche"
 
-#: includes/class-couverty-admin.php:203
+#: includes/class-couverty-admin.php:206
 msgid "Test en cours…"
 msgstr "Test läuft…"
 
-#: includes/class-couverty-admin.php:204
+#: includes/class-couverty-admin.php:207
 msgid "Synchronisation…"
 msgstr "Synchronisation…"
 
-#: includes/class-couverty-admin.php:205
+#: includes/class-couverty-admin.php:208
 msgid "Vidage…"
 msgstr "Wird geleert…"
 
-#: includes/class-couverty-admin.php:206
+#: includes/class-couverty-admin.php:209
 msgid "Création…"
 msgstr "Wird erstellt…"
 
-#: includes/class-couverty-admin.php:207
+#: includes/class-couverty-admin.php:210
 msgid "Connexion réussie"
 msgstr "Verbindung hergestellt"
 
 #. translators: %s: restaurant name
-#: includes/class-couverty-admin.php:209 includes/class-couverty-admin.php:564
+#: includes/class-couverty-admin.php:212 includes/class-couverty-admin.php:569
 #, php-format
 msgid "Connecté à %s"
 msgstr "Verbunden mit %s"
 
-#: includes/class-couverty-admin.php:210
+#: includes/class-couverty-admin.php:213
 msgid "Impossible de contacter votre site WordPress. Réessayez."
 msgstr "Ihre WordPress-Website ist nicht erreichbar. Bitte erneut versuchen."
 
-#: includes/class-couverty-admin.php:211
+#: includes/class-couverty-admin.php:214
 msgid ""
 "La synchronisation a dépassé le délai d'attente. Elle continue peut-être en "
 "arrière-plan : rechargez la page dans une minute."
@@ -124,158 +124,163 @@ msgstr ""
 "Die Synchronisation hat das Zeitlimit überschritten. Möglicherweise läuft "
 "sie im Hintergrund weiter. Laden Sie die Seite in einer Minute neu."
 
-#: includes/class-couverty-admin.php:212
+#: includes/class-couverty-admin.php:215
 msgid "copié"
 msgstr "kopiert"
 
-#: includes/class-couverty-admin.php:213 includes/class-couverty-admin.php:307
+#: includes/class-couverty-admin.php:216 includes/class-couverty-admin.php:312
 msgid "copier"
 msgstr "kopieren"
 
-#: includes/class-couverty-admin.php:214
+#: includes/class-couverty-admin.php:217
 msgid "plats"
 msgstr "Gerichte"
 
-#: includes/class-couverty-admin.php:215
+#: includes/class-couverty-admin.php:218
 msgid "boissons"
 msgstr "Getränke"
 
-#: includes/class-couverty-admin.php:216
+#: includes/class-couverty-admin.php:219
 msgid "menus du jour"
 msgstr "Tagesmenüs"
 
-#: includes/class-couverty-admin.php:217
+#: includes/class-couverty-admin.php:220
 msgid "événements"
 msgstr "Veranstaltungen"
 
-#: includes/class-couverty-admin.php:231 includes/class-couverty-admin.php:239
-#: includes/class-couverty-admin.php:245 includes/class-couverty-sync.php:218
-#: includes/class-couverty-sync.php:228 includes/class-couverty-sync.php:244
+#: includes/class-couverty-admin.php:234 includes/class-couverty-admin.php:243
+#: includes/class-couverty-admin.php:250 includes/class-couverty-sync.php:218
+#: includes/class-couverty-sync.php:229 includes/class-couverty-sync.php:246
 msgid "Prix"
 msgstr "Preis"
 
-#: includes/class-couverty-admin.php:232 includes/class-couverty-admin.php:254
-#: includes/class-couverty-sync.php:219 includes/class-couverty-sync.php:250
+#: includes/class-couverty-admin.php:235 includes/class-couverty-admin.php:244
+#: includes/class-couverty-sync.php:219 includes/class-couverty-sync.php:230
+msgid "Libellés des prix"
+msgstr "Preisbezeichnungen"
+
+#: includes/class-couverty-admin.php:236 includes/class-couverty-admin.php:259
+#: includes/class-couverty-sync.php:220 includes/class-couverty-sync.php:252
 msgid "Image URL"
 msgstr "Bild-URL"
 
-#: includes/class-couverty-admin.php:233 includes/class-couverty-sync.php:220
+#: includes/class-couverty-admin.php:237 includes/class-couverty-sync.php:221
 #: templates/menu.php:111
 msgid "Végétarien"
 msgstr "Vegetarisch"
 
-#: includes/class-couverty-admin.php:234 includes/class-couverty-sync.php:221
+#: includes/class-couverty-admin.php:238 includes/class-couverty-sync.php:222
 msgid "Végan"
 msgstr "Vegan"
 
-#: includes/class-couverty-admin.php:235 includes/class-couverty-sync.php:222
+#: includes/class-couverty-admin.php:239 includes/class-couverty-sync.php:223
 #: templates/menu.php:117
 msgid "Sans gluten"
 msgstr "Glutenfrei"
 
-#: includes/class-couverty-admin.php:236 includes/class-couverty-sync.php:223
+#: includes/class-couverty-admin.php:240 includes/class-couverty-sync.php:224
 msgid "Allergènes"
 msgstr "Allergene"
 
-#: includes/class-couverty-admin.php:240 includes/class-couverty-sync.php:229
+#: includes/class-couverty-admin.php:245 includes/class-couverty-sync.php:231
 msgid "Volume"
 msgstr "Inhalt"
 
-#: includes/class-couverty-admin.php:241 includes/class-couverty-sync.php:230
+#: includes/class-couverty-admin.php:246 includes/class-couverty-sync.php:232
 msgid "Région"
 msgstr "Region"
 
-#: includes/class-couverty-admin.php:242 includes/class-couverty-sync.php:231
+#: includes/class-couverty-admin.php:247 includes/class-couverty-sync.php:233
 msgid "Année"
 msgstr "Jahrgang"
 
-#: includes/class-couverty-admin.php:246 includes/class-couverty-sync.php:237
+#: includes/class-couverty-admin.php:251 includes/class-couverty-sync.php:239
 msgid "Jour"
 msgstr "Tag"
 
-#: includes/class-couverty-admin.php:247 includes/class-couverty-sync.php:238
-#: templates/menu-du-jour.php:36
+#: includes/class-couverty-admin.php:252 includes/class-couverty-sync.php:240
+#: templates/menu-du-jour.php:27
 msgid "Entrée"
 msgstr "Vorspeise"
 
-#: includes/class-couverty-admin.php:248 includes/class-couverty-sync.php:104
-#: includes/class-couverty-sync.php:239 templates/menu-du-jour.php:37
+#: includes/class-couverty-admin.php:253 includes/class-couverty-sync.php:104
+#: includes/class-couverty-sync.php:241 templates/menu-du-jour.php:28
 msgid "Plat"
 msgstr "Hauptgang"
 
-#: includes/class-couverty-admin.php:249 includes/class-couverty-sync.php:240
-#: templates/menu-du-jour.php:38
+#: includes/class-couverty-admin.php:254 includes/class-couverty-sync.php:242
+#: templates/menu-du-jour.php:29
 msgid "Dessert"
 msgstr "Dessert"
 
-#: includes/class-couverty-admin.php:252 includes/class-couverty-sync.php:248
+#: includes/class-couverty-admin.php:257 includes/class-couverty-sync.php:250
 msgid "Date de début"
 msgstr "Startdatum"
 
-#: includes/class-couverty-admin.php:253 includes/class-couverty-sync.php:249
+#: includes/class-couverty-admin.php:258 includes/class-couverty-sync.php:251
 msgid "Date de fin"
 msgstr "Enddatum"
 
-#: includes/class-couverty-admin.php:253
+#: includes/class-couverty-admin.php:258
 msgid "ISO 8601, optionnel"
 msgstr "ISO 8601, optional"
 
-#: includes/class-couverty-admin.php:255 includes/class-couverty-sync.php:251
+#: includes/class-couverty-admin.php:260 includes/class-couverty-sync.php:253
 msgid "Lien vers l'événement"
 msgstr "Link zur Veranstaltung"
 
-#: includes/class-couverty-admin.php:255
+#: includes/class-couverty-admin.php:260
 msgid "Page détail sur couverty.ch"
 msgstr "Detailseite auf couverty.ch"
 
-#: includes/class-couverty-admin.php:267 includes/class-couverty-sync.php:104
+#: includes/class-couverty-admin.php:272 includes/class-couverty-sync.php:104
 msgid "Plats"
 msgstr "Gerichte"
 
-#: includes/class-couverty-admin.php:268 includes/class-couverty-admin.php:792
+#: includes/class-couverty-admin.php:273 includes/class-couverty-admin.php:797
 #: includes/class-couverty-shortcodes.php:81
 #: includes/class-couverty-sync.php:105
 msgid "Boissons"
 msgstr "Getränke"
 
-#: includes/class-couverty-admin.php:269 includes/class-couverty-admin.php:797
-#: includes/class-couverty-pages.php:89 includes/class-couverty-schema.php:121
+#: includes/class-couverty-admin.php:274 includes/class-couverty-admin.php:802
+#: includes/class-couverty-pages.php:89 includes/class-couverty-schema.php:108
 #: includes/class-couverty-sync.php:106
 msgid "Menu du jour"
 msgstr "Tagesmenü"
 
-#: includes/class-couverty-admin.php:270 includes/class-couverty-sync.php:107
+#: includes/class-couverty-admin.php:275 includes/class-couverty-sync.php:107
 msgid "Événements"
 msgstr "Veranstaltungen"
 
 #. translators: %s: the value that will be copied
-#: includes/class-couverty-admin.php:305
+#: includes/class-couverty-admin.php:310
 #, php-format
 msgid "Copier %s"
 msgstr "%s kopieren"
 
-#: includes/class-couverty-admin.php:320
+#: includes/class-couverty-admin.php:325
 msgid "Permissions insuffisantes."
 msgstr "Fehlende Berechtigung."
 
-#: includes/class-couverty-admin.php:388
+#: includes/class-couverty-admin.php:393
 msgid "Synchronisation échouée. Vérifiez votre clé API."
 msgstr "Synchronisation fehlgeschlagen. Prüfen Sie Ihren API-Schlüssel."
 
-#: includes/class-couverty-admin.php:393
+#: includes/class-couverty-admin.php:398
 msgid "Données synchronisées."
 msgstr "Daten synchronisiert."
 
-#: includes/class-couverty-admin.php:405
+#: includes/class-couverty-admin.php:410
 msgid "Vous n'avez pas le droit de créer des pages."
 msgstr "Ihnen fehlt die Berechtigung, Seiten zu erstellen."
 
-#: includes/class-couverty-admin.php:411
+#: includes/class-couverty-admin.php:416
 msgid "Les pages existent déjà : retrouvez-les dans Pages."
 msgstr "Die Seiten bestehen bereits. Sie finden sie unter Seiten."
 
 #. translators: %d: number of pages created
-#: includes/class-couverty-admin.php:415
+#: includes/class-couverty-admin.php:420
 #, php-format
 msgid "%d page créée en brouillon. Relisez-la, puis publiez-la."
 msgid_plural "%d pages créées en brouillon. Relisez-les, puis publiez-les."
@@ -284,19 +289,19 @@ msgstr[0] ""
 msgstr[1] ""
 "%d Seiten als Entwurf erstellt. Prüfen Sie sie und veröffentlichen Sie sie."
 
-#: includes/class-couverty-admin.php:435
+#: includes/class-couverty-admin.php:440
 msgid "Cache vidé."
 msgstr "Cache geleert."
 
-#: includes/class-couverty-admin.php:496
+#: includes/class-couverty-admin.php:501
 msgid "Enregistrer les réglages"
 msgstr "Einstellungen speichern"
 
-#: includes/class-couverty-admin.php:510
+#: includes/class-couverty-admin.php:515
 msgid "Votre établissement n'est pas encore connecté."
 msgstr "Ihr Betrieb ist noch nicht verbunden."
 
-#: includes/class-couverty-admin.php:511
+#: includes/class-couverty-admin.php:516
 msgid ""
 "Les shortcodes, champs et endpoints ci-dessous ne renverront rien tant que "
 "ce n'est pas fait."
@@ -304,15 +309,15 @@ msgstr ""
 "Die untenstehenden Shortcodes, Felder und Endpunkte liefern bis dahin keine "
 "Daten."
 
-#: includes/class-couverty-admin.php:513
+#: includes/class-couverty-admin.php:518
 msgid "Connecter maintenant"
 msgstr "Jetzt verbinden"
 
-#: includes/class-couverty-admin.php:546
+#: includes/class-couverty-admin.php:551
 msgid "Clé enregistrée, établissement pas encore identifié"
 msgstr "Schlüssel gespeichert, Betrieb noch nicht ermittelt"
 
-#: includes/class-couverty-admin.php:547
+#: includes/class-couverty-admin.php:552
 msgid ""
 "Cliquez sur « Connecter » ci-dessous pour lier votre établissement et "
 "récupérer vos données."
@@ -320,78 +325,78 @@ msgstr ""
 "Klicken Sie unten auf « Verbinden », um Ihren Betrieb zu verknüpfen und Ihre "
 "Daten zu laden."
 
-#: includes/class-couverty-admin.php:551
+#: includes/class-couverty-admin.php:556
 msgid "Pas encore connecté"
 msgstr "Noch nicht verbunden"
 
-#: includes/class-couverty-admin.php:552
+#: includes/class-couverty-admin.php:557
 msgid "Collez votre clé API ci-dessous, puis cliquez sur « Connecter »."
 msgstr ""
 "Fügen Sie unten Ihren API-Schlüssel ein und klicken Sie auf « Verbinden »."
 
-#: includes/class-couverty-admin.php:556
+#: includes/class-couverty-admin.php:561
 msgid "Synchronisation interrompue"
 msgstr "Synchronisation unterbrochen"
 
-#: includes/class-couverty-admin.php:565
+#: includes/class-couverty-admin.php:570
 msgid "Connecté"
 msgstr "Verbunden"
 
-#: includes/class-couverty-admin.php:578
+#: includes/class-couverty-admin.php:583
 msgid "Votre site continue d'afficher les données déjà synchronisées."
 msgstr "Ihre Website zeigt weiterhin die bereits synchronisierten Daten an."
 
 #. translators: 1: plats count, 2: boissons count, 3: menus count, 4: events count
-#: includes/class-couverty-admin.php:585
+#: includes/class-couverty-admin.php:590
 #, php-format
 msgid "%1$d plats · %2$d boissons · %3$d menus du jour · %4$d événements"
 msgstr "%1$d Gerichte · %2$d Getränke · %3$d Tagesmenüs · %4$d Veranstaltungen"
 
 #. translators: %s: human readable time difference, e.g. "5 mins"
-#: includes/class-couverty-admin.php:599
+#: includes/class-couverty-admin.php:604
 #, php-format
 msgid "Dernière synchronisation il y a %s."
 msgstr "Letzte Synchronisation vor %s."
 
-#: includes/class-couverty-admin.php:604
+#: includes/class-couverty-admin.php:609
 msgid "Jamais synchronisé."
 msgstr "Noch nie synchronisiert."
 
-#: includes/class-couverty-admin.php:620
+#: includes/class-couverty-admin.php:625
 msgid "Mettre à jour la clé API"
 msgstr "API-Schlüssel aktualisieren"
 
-#: includes/class-couverty-admin.php:623
+#: includes/class-couverty-admin.php:628
 msgid "Réessayer"
 msgstr "Erneut versuchen"
 
-#: includes/class-couverty-admin.php:627
+#: includes/class-couverty-admin.php:632
 msgid "Actualiser depuis Couverty"
 msgstr "Von Couverty aktualisieren"
 
-#: includes/class-couverty-admin.php:630
+#: includes/class-couverty-admin.php:635
 msgid "Vider le cache"
 msgstr "Cache leeren"
 
-#: includes/class-couverty-admin.php:640
+#: includes/class-couverty-admin.php:645
 msgid "Cause :"
 msgstr "Ursache:"
 
-#: includes/class-couverty-admin.php:649
+#: includes/class-couverty-admin.php:654
 msgid ""
 "WP-Cron est désactivé sur ce site : la synchronisation automatique dépend "
 "donc de la tâche planifiée configurée chez votre hébergeur. Sinon, utilisez "
-"le bouton « Synchroniser »."
+"le bouton « Actualiser depuis Couverty »."
 msgstr ""
 "WP-Cron ist auf dieser Website deaktiviert: Die automatische Synchronisation "
 "hängt daher vom Cronjob Ihres Hosters ab. Andernfalls verwenden Sie die "
 "Schaltfläche « Von Couverty aktualisieren »."
 
-#: includes/class-couverty-admin.php:668
+#: includes/class-couverty-admin.php:673
 msgid "Pages prêtes à l'emploi"
 msgstr "Fertige Seiten"
 
-#: includes/class-couverty-admin.php:670
+#: includes/class-couverty-admin.php:675
 msgid ""
 "Créez en un clic les pages qui affichent vos contenus Couverty. Elles sont "
 "créées en brouillon : relisez-les et publiez-les quand vous êtes prêt."
@@ -400,48 +405,48 @@ msgstr ""
 "anzeigen. Sie werden als Entwurf angelegt: prüfen Sie sie und "
 "veröffentlichen Sie sie, wenn Sie so weit sind."
 
-#: includes/class-couverty-admin.php:677
+#: includes/class-couverty-admin.php:682
 msgid "Page"
 msgstr "Seite"
 
-#: includes/class-couverty-admin.php:678 includes/class-couverty-admin.php:818
-#: blocks/menu-du-jour/index.js:26
+#: includes/class-couverty-admin.php:683 includes/class-couverty-admin.php:823
+#: blocks/menu-du-jour/index.js:28
 msgid "Contenu"
 msgstr "Inhalt"
 
-#: includes/class-couverty-admin.php:679
+#: includes/class-couverty-admin.php:684
 msgid "État"
 msgstr "Status"
 
-#: includes/class-couverty-admin.php:689
+#: includes/class-couverty-admin.php:694
 msgid "Pas encore créée"
 msgstr "Noch nicht erstellt"
 
-#: includes/class-couverty-admin.php:693
+#: includes/class-couverty-admin.php:698
 msgid "Publiée"
 msgstr "Veröffentlicht"
 
-#: includes/class-couverty-admin.php:696
+#: includes/class-couverty-admin.php:701
 msgid "Brouillon"
 msgstr "Entwurf"
 
-#: includes/class-couverty-admin.php:699
+#: includes/class-couverty-admin.php:704
 msgid "Modifier"
 msgstr "Bearbeiten"
 
-#: includes/class-couverty-admin.php:703
+#: includes/class-couverty-admin.php:708
 msgid "Ajoutez une image mise en avant : elle devient le bandeau d'ouverture."
 msgstr "Legen Sie ein Beitragsbild fest: Es wird zum Kopfbild der Seite."
 
 #. translators: %d: number of pages that will be created
-#: includes/class-couverty-admin.php:720
+#: includes/class-couverty-admin.php:725
 #, php-format
 msgid "Créer %d page manquante"
 msgid_plural "Créer %d pages manquantes"
 msgstr[0] "%d fehlende Seite erstellen"
 msgstr[1] "%d fehlende Seiten erstellen"
 
-#: includes/class-couverty-admin.php:726
+#: includes/class-couverty-admin.php:731
 msgid ""
 "Toutes les pages existent. Vous pouvez aussi insérer ces mises en page dans "
 "n'importe quelle page depuis l'éditeur : cherchez « Couverty » dans les "
@@ -450,11 +455,11 @@ msgstr ""
 "Alle Seiten bestehen. Sie können diese Layouts auch in jeder beliebigen "
 "Seite einfügen: Suchen Sie im Editor unter den Vorlagen nach « Couverty »."
 
-#: includes/class-couverty-admin.php:741
+#: includes/class-couverty-admin.php:746
 msgid "Synchronisation des données"
 msgstr "Datensynchronisation"
 
-#: includes/class-couverty-admin.php:743
+#: includes/class-couverty-admin.php:748
 msgid ""
 "Vos données Couverty sont copiées dans WordPress sous forme de types de "
 "contenu personnalisés, toutes les 30 minutes. Elles restent donc disponibles "
@@ -464,31 +469,31 @@ msgstr ""
 "WordPress kopiert. So bleiben sie für Ihre Page Builder verfügbar, auch wenn "
 "die API vorübergehend nicht erreichbar ist."
 
-#: includes/class-couverty-admin.php:750
+#: includes/class-couverty-admin.php:755
 msgid "Type de contenu"
 msgstr "Beitragstyp"
 
-#: includes/class-couverty-admin.php:751
+#: includes/class-couverty-admin.php:756
 msgid "Champs"
 msgstr "Felder"
 
-#: includes/class-couverty-admin.php:752
+#: includes/class-couverty-admin.php:757
 msgid "Taxonomie"
 msgstr "Taxonomie"
 
-#: includes/class-couverty-admin.php:787
+#: includes/class-couverty-admin.php:792
 msgid "Menu (carte des plats)"
 msgstr "Menü (Speisekarte)"
 
-#: includes/class-couverty-admin.php:802
+#: includes/class-couverty-admin.php:807
 msgid "Réservation (widget)"
 msgstr "Reservation (Widget)"
 
-#: includes/class-couverty-admin.php:809
+#: includes/class-couverty-admin.php:814
 msgid "Shortcodes & blocs"
 msgstr "Shortcodes & Blöcke"
 
-#: includes/class-couverty-admin.php:811
+#: includes/class-couverty-admin.php:816
 msgid ""
 "Ces shortcodes fonctionnent dans n'importe quel éditeur, constructeur de "
 "pages ou template de thème. Les mêmes contenus sont disponibles en blocs "
@@ -498,132 +503,132 @@ msgstr ""
 "Template. Dieselben Inhalte stehen im WordPress-Editor als Blöcke in der "
 "Kategorie « Couverty » zur Verfügung."
 
-#: includes/class-couverty-admin.php:819
+#: includes/class-couverty-admin.php:824
 msgid "Shortcode"
 msgstr "Shortcode"
 
-#: includes/class-couverty-admin.php:820
+#: includes/class-couverty-admin.php:825
 msgid "Options"
 msgstr "Optionen"
 
-#: includes/class-couverty-admin.php:846
+#: includes/class-couverty-admin.php:851
 msgid "Données dynamiques (constructeurs de pages)"
 msgstr "Dynamische Daten (Page Builder)"
 
-#: includes/class-couverty-admin.php:849
+#: includes/class-couverty-admin.php:854
 msgid "En trois étapes :"
 msgstr "In drei Schritten:"
 
-#: includes/class-couverty-admin.php:851
+#: includes/class-couverty-admin.php:856
 msgid ""
-"Créez une boucle de requête (Query Loop) et choisissez un type de contenu "
-"Couverty"
+"Dans votre constructeur de pages, créez une boucle (Query Loop) sur un type "
+"de contenu Couverty"
 msgstr ""
-"Erstellen Sie eine Abfrage-Schleife (Query Loop) und wählen Sie einen "
+"Erstellen Sie in Ihrem Page-Builder eine Schleife (Query Loop) für einen "
 "Couverty-Beitragstyp"
 
-#: includes/class-couverty-admin.php:852
+#: includes/class-couverty-admin.php:857
 msgid ""
 "Dans la boucle, utilisez « Champ personnalisé » ou « Données dynamiques »"
 msgstr ""
 "Verwenden Sie in der Schleife « Individuelles Feld » oder « Dynamische "
 "Daten »"
 
-#: includes/class-couverty-admin.php:853
+#: includes/class-couverty-admin.php:858
 msgid "Collez le nom du champ depuis les tableaux ci-dessous"
 msgstr "Fügen Sie den Feldnamen aus den untenstehenden Tabellen ein"
 
-#: includes/class-couverty-admin.php:865
+#: includes/class-couverty-admin.php:870
 msgid "Champ"
 msgstr "Feld"
 
-#: includes/class-couverty-admin.php:866
+#: includes/class-couverty-admin.php:871
 msgid "Nom du champ"
 msgstr "Feldname"
 
-#: includes/class-couverty-admin.php:867
+#: includes/class-couverty-admin.php:872
 msgid "Type"
 msgstr "Typ"
 
-#: includes/class-couverty-admin.php:884
+#: includes/class-couverty-admin.php:889
 msgid "Nom"
 msgstr "Name"
 
-#: includes/class-couverty-admin.php:885
+#: includes/class-couverty-admin.php:890
 msgid "Titre de l'article (champ WordPress standard)"
 msgstr "Beitragstitel (WordPress-Standardfeld)"
 
-#: includes/class-couverty-admin.php:889
+#: includes/class-couverty-admin.php:894
 msgid "Description"
 msgstr "Beschreibung"
 
-#: includes/class-couverty-admin.php:890
+#: includes/class-couverty-admin.php:895
 msgid "Contenu de l'article (champ WordPress standard)"
 msgstr "Beitragsinhalt (WordPress-Standardfeld)"
 
-#: includes/class-couverty-admin.php:899
+#: includes/class-couverty-admin.php:904
 msgid "Taxonomies (pour filtrer) :"
 msgstr "Taxonomien (zum Filtern):"
 
-#: includes/class-couverty-admin.php:901
+#: includes/class-couverty-admin.php:906
 msgid "Catégories de plats"
 msgstr "Kategorien für Gerichte"
 
-#: includes/class-couverty-admin.php:902
+#: includes/class-couverty-admin.php:907
 msgid "Catégories de boissons"
 msgstr "Kategorien für Getränke"
 
-#: includes/class-couverty-admin.php:906
+#: includes/class-couverty-admin.php:911
 msgid "Syntaxe par constructeur"
 msgstr "Syntax je Page Builder"
 
-#: includes/class-couverty-admin.php:912
+#: includes/class-couverty-admin.php:917
 msgid "Dynamic Tags → Custom Field → nom du champ"
 msgstr "Dynamic Tags → Custom Field → Feldname"
 
 #. translators: 1: generic syntax, 2: concrete example
-#: includes/class-couverty-admin.php:920
+#: includes/class-couverty-admin.php:925
 #, php-format
 msgid "Syntaxe %1$s, par exemple %2$s"
 msgstr "Syntax %1$s, zum Beispiel %2$s"
 
-#: includes/class-couverty-admin.php:929
+#: includes/class-couverty-admin.php:934
 msgid "Dynamic Content → Post Fields → Custom Fields → nom du champ"
 msgstr "Dynamic Content → Post Fields → Custom Fields → Feldname"
 
-#: includes/class-couverty-admin.php:933
+#: includes/class-couverty-admin.php:938
 msgid "Field Connections → Post Custom Field → nom du champ"
 msgstr "Field Connections → Post Custom Field → Feldname"
 
-#: includes/class-couverty-admin.php:937
+#: includes/class-couverty-admin.php:942
 msgid ""
-"Blocs Couverty, ou bloc Boucle de requête filtré sur un type de contenu "
-"Couverty"
+"Blocs et shortcodes Couverty. Le bloc Boucle de requête de WordPress ne "
+"propose pas ces types de contenu, qui n'ont pas de page propre."
 msgstr ""
-"Couverty-Blöcke oder Abfrage-Schleife, gefiltert auf einen Couverty-"
-"Beitragstyp"
+"Couverty-Blöcke und -Shortcodes. Der WordPress-Block Abfrage-Schleife bietet "
+"diese Beitragstypen nicht an, da sie keine eigene Seite haben."
 
-#: includes/class-couverty-admin.php:956
+#: includes/class-couverty-admin.php:961
 msgid "Plats par catégorie"
 msgstr "Gerichte nach Kategorie"
 
-#: includes/class-couverty-admin.php:957
+#: includes/class-couverty-admin.php:962
 msgid "Boissons par catégorie"
 msgstr "Getränke nach Kategorie"
 
-#: includes/class-couverty-admin.php:958
+#: includes/class-couverty-admin.php:963
 msgid "Menu du jour / de la semaine"
 msgstr "Tages- und Wochenmenü"
 
-#: includes/class-couverty-admin.php:959
+#: includes/class-couverty-admin.php:964
 msgid "Informations du restaurant"
 msgstr "Angaben zum Restaurant"
 
-#: includes/class-couverty-admin.php:963
+#: includes/class-couverty-admin.php:968
 msgid "API REST & fonctions PHP"
 msgstr "REST-API & PHP-Funktionen"
 
-#: includes/class-couverty-admin.php:965
+#: includes/class-couverty-admin.php:970
 msgid ""
 "Pour les intégrations sur mesure : ces endpoints servent les données "
 "Couverty depuis votre propre site, en passant par le cache du plugin."
@@ -631,59 +636,59 @@ msgstr ""
 "Für maßgeschneiderte Integrationen: Diese Endpunkte liefern die Couverty-"
 "Daten von Ihrer eigenen Website aus, über den Cache des Plugins."
 
-#: includes/class-couverty-admin.php:972
+#: includes/class-couverty-admin.php:977
 msgid "Endpoint"
 msgstr "Endpunkt"
 
-#: includes/class-couverty-admin.php:973
+#: includes/class-couverty-admin.php:978
 msgid "Données"
 msgstr "Daten"
 
-#: includes/class-couverty-admin.php:974
+#: includes/class-couverty-admin.php:979
 msgid "Fonction PHP"
 msgstr "PHP-Funktion"
 
-#: includes/class-couverty-admin.php:990
+#: includes/class-couverty-admin.php:995
 msgid "Exemple PHP"
 msgstr "PHP-Beispiel"
 
-#: includes/class-couverty-admin.php:1011
+#: includes/class-couverty-admin.php:1016
 msgid "La clé API relie ce site à votre établissement Couverty."
 msgstr "Der API-Schlüssel verbindet diese Website mit Ihrem Couverty-Betrieb."
 
-#: includes/class-couverty-admin.php:1031
+#: includes/class-couverty-admin.php:1036
 msgid "Laissez vide pour conserver la clé actuelle"
 msgstr "Leer lassen, um den aktuellen Schlüssel zu behalten"
 
 #. translators: %s: masked API key preview
-#: includes/class-couverty-admin.php:1039
+#: includes/class-couverty-admin.php:1044
 #, php-format
 msgid "Clé enregistrée : %s"
 msgstr "Gespeicherter Schlüssel: %s"
 
 #. translators: %s: link to the Couverty dashboard integrations page
-#: includes/class-couverty-admin.php:1048
+#: includes/class-couverty-admin.php:1053
 #, php-format
 msgid "Créez-la dans %s."
 msgstr "Erstellen Sie ihn in %s."
 
-#: includes/class-couverty-admin.php:1050
+#: includes/class-couverty-admin.php:1055
 msgid "votre tableau de bord Couverty → Intégrations"
 msgstr "Ihrem Couverty-Dashboard → Integrationen"
 
-#: includes/class-couverty-admin.php:1062
+#: includes/class-couverty-admin.php:1067
 msgid "Tester la connexion"
 msgstr "Verbindung testen"
 
-#: includes/class-couverty-admin.php:1062
+#: includes/class-couverty-admin.php:1067
 msgid "Connecter"
 msgstr "Verbinden"
 
-#: includes/class-couverty-admin.php:1086
+#: includes/class-couverty-admin.php:1091
 msgid "Rempli automatiquement à la connexion."
 msgstr "Wird bei der Verbindung automatisch ausgefüllt."
 
-#: includes/class-couverty-admin.php:1094
+#: includes/class-couverty-admin.php:1099
 msgid ""
 "Durée pendant laquelle les données sont réutilisées sans rappeler l'API "
 "Couverty."
@@ -691,23 +696,23 @@ msgstr ""
 "Zeitraum, in dem die Daten ohne erneuten Aufruf der Couverty-API "
 "wiederverwendet werden."
 
-#: includes/class-couverty-admin.php:1104
+#: includes/class-couverty-admin.php:1109
 msgid "5 minutes"
 msgstr "5 Minuten"
 
-#: includes/class-couverty-admin.php:1105
+#: includes/class-couverty-admin.php:1110
 msgid "10 minutes"
 msgstr "10 Minuten"
 
-#: includes/class-couverty-admin.php:1106
+#: includes/class-couverty-admin.php:1111
 msgid "30 minutes"
 msgstr "30 Minuten"
 
-#: includes/class-couverty-admin.php:1107
+#: includes/class-couverty-admin.php:1112
 msgid "1 heure"
 msgstr "1 Stunde"
 
-#: includes/class-couverty-admin.php:1124
+#: includes/class-couverty-admin.php:1137
 msgid ""
 "Affiche un bouton de réservation en bas à droite, sur toutes les pages du "
 "site."
@@ -715,29 +720,37 @@ msgstr ""
 "Zeigt auf allen Seiten der Website unten rechts eine "
 "Reservationsschaltfläche an."
 
-#: includes/class-couverty-admin.php:1140
+#: includes/class-couverty-admin.php:1153
 msgid "Afficher sur toutes les pages"
 msgstr "Auf allen Seiten anzeigen"
 
-#: includes/class-couverty-admin.php:1158
+#: includes/class-couverty-admin.php:1171
 msgid "Réserver"
 msgstr "Reservieren"
 
-#: includes/class-couverty-api.php:68 includes/class-couverty-sync.php:292
+#: includes/class-couverty-admin.php:1173
+msgid ""
+"Laissez vide pour reprendre le libellé du widget, traduit dans la langue du "
+"visiteur."
+msgstr ""
+"Leer lassen, um die Beschriftung des Widgets zu übernehmen, übersetzt in die "
+"Sprache des Besuchers."
+
+#: includes/class-couverty-api.php:86 includes/class-couverty-sync.php:298
 msgid "Aucune clé API renseignée."
 msgstr "Kein API-Schlüssel hinterlegt."
 
 #. translators: %s: underlying transport error message
-#: includes/class-couverty-api.php:92
+#: includes/class-couverty-api.php:110
 #, php-format
 msgid "Impossible de joindre Couverty : %s"
 msgstr "Couverty ist nicht erreichbar: %s"
 
-#: includes/class-couverty-api.php:114
+#: includes/class-couverty-api.php:132
 msgid "Réponse inattendue de l'API Couverty."
 msgstr "Unerwartete Antwort der Couverty-API."
 
-#: includes/class-couverty-api.php:135
+#: includes/class-couverty-api.php:153
 msgid ""
 "Clé API invalide, expirée ou révoquée. Générez-en une nouvelle depuis votre "
 "tableau de bord Couverty."
@@ -745,7 +758,7 @@ msgstr ""
 "API-Schlüssel ungültig, abgelaufen oder widerrufen. Erstellen Sie in Ihrem "
 "Couverty-Dashboard einen neuen."
 
-#: includes/class-couverty-api.php:140
+#: includes/class-couverty-api.php:158
 msgid ""
 "Cette clé API n'a pas les permissions nécessaires (menu:read et "
 "restaurant:read)."
@@ -753,7 +766,7 @@ msgstr ""
 "Diesem API-Schlüssel fehlen die nötigen Berechtigungen (menu:read und "
 "restaurant:read)."
 
-#: includes/class-couverty-api.php:145
+#: includes/class-couverty-api.php:163
 msgid ""
 "Quota de requêtes dépassé. Augmentez la durée du cache ou attendez la "
 "prochaine heure."
@@ -761,7 +774,7 @@ msgstr ""
 "Anfragekontingent überschritten. Erhöhen Sie die Cache-Dauer oder warten Sie "
 "bis zur nächsten Stunde."
 
-#: includes/class-couverty-api.php:150
+#: includes/class-couverty-api.php:168
 msgid ""
 "Ressource introuvable côté Couverty. Vérifiez que votre établissement est "
 "bien actif."
@@ -769,7 +782,7 @@ msgstr ""
 "Ressource bei Couverty nicht gefunden. Prüfen Sie, ob Ihr Betrieb aktiv ist."
 
 #. translators: %d: HTTP status code
-#: includes/class-couverty-api.php:157
+#: includes/class-couverty-api.php:175
 #, php-format
 msgid "L'API Couverty a répondu avec une erreur (HTTP %d)."
 msgstr "Die Couverty-API hat mit einem Fehler geantwortet (HTTP %d)."
@@ -801,8 +814,8 @@ msgid "menu-du-jour"
 msgstr "tagesmenue"
 
 #: includes/class-couverty-pages.php:91
-msgid "Le menu du jour ou de la semaine."
-msgstr "Das Tages- oder Wochenmenü."
+msgid "Le menu du jour."
+msgstr "Das Tagesmenü."
 
 #: includes/class-couverty-pages.php:92
 msgid ""
@@ -866,56 +879,17 @@ msgstr "Das Couverty-Plugin ist nicht konfiguriert."
 
 #: includes/class-couverty-rest.php:150
 msgid ""
-"Couverty plugin is not configured. Add your API key in Settings > Couverty."
+"Couverty plugin is not configured. Add your API key in the Couverty menu."
 msgstr ""
 "Das Couverty-Plugin ist nicht konfiguriert. Hinterlegen Sie Ihren API-"
-"Schlüssel unter Einstellungen > Couverty."
+"Schlüssel im Menü Couverty."
 
 #: includes/class-couverty-rest.php:157
 msgid "Unable to fetch data from Couverty API."
 msgstr "Die Daten der Couverty-API können nicht abgerufen werden."
 
-#: includes/class-couverty-schema.php:77
-msgid "Cette semaine"
-msgstr "Diese Woche"
-
-#: includes/class-couverty-schema.php:78 includes/class-couverty-sync.php:786
-#: templates/menu-du-jour.php:26
-msgid "Lundi"
-msgstr "Montag"
-
-#: includes/class-couverty-schema.php:79 includes/class-couverty-sync.php:787
-#: templates/menu-du-jour.php:27
-msgid "Mardi"
-msgstr "Dienstag"
-
-#: includes/class-couverty-schema.php:80 includes/class-couverty-sync.php:788
-#: templates/menu-du-jour.php:28
-msgid "Mercredi"
-msgstr "Mittwoch"
-
-#: includes/class-couverty-schema.php:81 includes/class-couverty-sync.php:789
-#: templates/menu-du-jour.php:29
-msgid "Jeudi"
-msgstr "Donnerstag"
-
-#: includes/class-couverty-schema.php:82 includes/class-couverty-sync.php:790
-#: templates/menu-du-jour.php:30
-msgid "Vendredi"
-msgstr "Freitag"
-
-#: includes/class-couverty-schema.php:83 includes/class-couverty-sync.php:791
-#: templates/menu-du-jour.php:31
-msgid "Samedi"
-msgstr "Samstag"
-
-#: includes/class-couverty-schema.php:84 includes/class-couverty-sync.php:792
-#: templates/menu-du-jour.php:32
-msgid "Dimanche"
-msgstr "Sonntag"
-
-#: includes/class-couverty-schema.php:86 includes/class-couverty-sync.php:585
-#: templates/menu-du-jour.php:46
+#: includes/class-couverty-schema.php:77 includes/class-couverty-sync.php:624
+#: templates/menu-du-jour.php:37
 msgid "ou"
 msgstr "oder"
 
@@ -941,11 +915,10 @@ msgstr "Couverty ist noch nicht verbunden."
 
 #: includes/class-couverty-shortcodes.php:191
 msgid ""
-"Ajoutez votre clé API dans Réglages → Couverty, puis cliquez sur "
-"« Connecter »."
+"Ajoutez votre clé API dans le menu Couverty, puis cliquez sur « Connecter »."
 msgstr ""
-"Hinterlegen Sie Ihren API-Schlüssel unter Einstellungen → Couverty und "
-"klicken Sie auf « Verbinden »."
+"Hinterlegen Sie Ihren API-Schlüssel im Menü Couverty und klicken Sie auf "
+"« Verbinden »."
 
 #. translators: %s: what was being fetched, e.g. "la carte des plats"
 #: includes/class-couverty-shortcodes.php:212
@@ -992,18 +965,22 @@ msgid "Categories boissons"
 msgstr "Kategorien Getränke"
 
 #: includes/class-couverty-sync.php:218
-msgid "Formatted price, e.g. CHF 18.- / CHF 28.-"
-msgstr "Formatierter Preis, z. B. CHF 18.- / CHF 28.-"
+msgid "Formatted price, e.g. 18.- / 28.-"
+msgstr "Formatierter Preis, z. B. 18.- / 28.-"
 
-#: includes/class-couverty-sync.php:228
-msgid "Formatted price, e.g. CHF 5.-"
-msgstr "Formatierter Preis, z. B. CHF 5.-"
+#: includes/class-couverty-sync.php:219 includes/class-couverty-sync.php:230
+msgid "Noms des colonnes de prix, par exemple Verre / Bouteille"
+msgstr "Namen der Preisspalten, zum Beispiel Glas / Flasche"
 
-#: includes/class-couverty-sync.php:241
+#: includes/class-couverty-sync.php:229
+msgid "Formatted price, e.g. 5.-"
+msgstr "Formatierter Preis, z. B. 5.-"
+
+#: includes/class-couverty-sync.php:243
 msgid "Entrée (HTML)"
 msgstr "Vorspeise (HTML)"
 
-#: includes/class-couverty-sync.php:241
+#: includes/class-couverty-sync.php:243
 msgid ""
 "Alternatives séparées par un « ou » en italique : pour un élément texte qui "
 "accepte le HTML"
@@ -1011,69 +988,93 @@ msgstr ""
 "Alternativen durch ein kursives « oder » getrennt: für ein Textelement, das "
 "HTML akzeptiert"
 
-#: includes/class-couverty-sync.php:242
+#: includes/class-couverty-sync.php:244
 msgid "Plat (HTML)"
 msgstr "Hauptgang (HTML)"
 
-#: includes/class-couverty-sync.php:242
+#: includes/class-couverty-sync.php:244
 msgid "Idem, pour le plat"
 msgstr "Dasselbe für den Hauptgang"
 
-#: includes/class-couverty-sync.php:243
+#: includes/class-couverty-sync.php:245
 msgid "Dessert (HTML)"
 msgstr "Dessert (HTML)"
 
-#: includes/class-couverty-sync.php:243
+#: includes/class-couverty-sync.php:245
 msgid "Idem, pour le dessert"
 msgstr "Dasselbe für das Dessert"
 
-#: includes/class-couverty-sync.php:244
-msgid "Formatted price, e.g. CHF 18.-"
-msgstr "Formatierter Preis, z. B. CHF 18.-"
+#: includes/class-couverty-sync.php:246
+msgid "Formatted price, e.g. 18.-"
+msgstr "Formatierter Preis, z. B. 18.-"
 
-#: includes/class-couverty-sync.php:248
+#: includes/class-couverty-sync.php:250
 msgid "ISO 8601 datetime"
 msgstr "ISO-8601-Zeitstempel"
 
-#: includes/class-couverty-sync.php:249
+#: includes/class-couverty-sync.php:251
 msgid "ISO 8601 datetime (optional)"
 msgstr "ISO-8601-Zeitstempel (optional)"
 
-#: includes/class-couverty-sync.php:251
+#: includes/class-couverty-sync.php:253
 msgid "URL of the public event detail page"
 msgstr "URL der öffentlichen Detailseite der Veranstaltung"
 
-#: includes/class-couverty-sync.php:311
+#: includes/class-couverty-sync.php:321
 msgid "Aucun changement détecté, synchronisation ignorée."
 msgstr "Keine Änderungen erkannt, Synchronisation übersprungen."
 
-#: includes/class-couverty-sync.php:325
+#: includes/class-couverty-sync.php:333
 msgid ""
 "L'API n'a renvoyé aucune donnée : les données existantes sont conservées."
 msgstr ""
 "Die API hat keine Daten geliefert: Die vorhandenen Daten bleiben erhalten."
 
-#: includes/class-couverty-sync.php:785
-msgid "Menu de la semaine"
-msgstr "Wochenmenü"
-
-#: includes/class-couverty.php:159
+#: includes/class-couverty.php:157
 msgid "Fermer"
 msgstr "Schließen"
 
-#: templates/menu-du-jour.php:25
-msgid "Semaine"
-msgstr "Woche"
+#: includes/functions.php:53
+msgid "Cette semaine"
+msgstr "Diese Woche"
 
-#: templates/menu-du-jour.php:42
+#: includes/functions.php:54
+msgid "Lundi"
+msgstr "Montag"
+
+#: includes/functions.php:55
+msgid "Mardi"
+msgstr "Dienstag"
+
+#: includes/functions.php:56
+msgid "Mercredi"
+msgstr "Mittwoch"
+
+#: includes/functions.php:57
+msgid "Jeudi"
+msgstr "Donnerstag"
+
+#: includes/functions.php:58
+msgid "Vendredi"
+msgstr "Freitag"
+
+#: includes/functions.php:59
+msgid "Samedi"
+msgstr "Samstag"
+
+#: includes/functions.php:60
+msgid "Dimanche"
+msgstr "Sonntag"
+
+#: templates/menu-du-jour.php:33
 msgid "Midi"
 msgstr "Mittag"
 
-#: templates/menu-du-jour.php:43
+#: templates/menu-du-jour.php:34
 msgid "Soir"
 msgstr "Abend"
 
-#: templates/menu.php:86
+#: templates/menu.php:91
 msgid "Voir la photo du plat"
 msgstr "Foto des Gerichts ansehen"
 
@@ -1093,60 +1094,60 @@ msgstr "Allergene: %s"
 msgid "Réserver une table chez %s"
 msgstr "Tisch reservieren bei %s"
 
-#: blocks/boissons/index.js:24 blocks/menu-du-jour/index.js:24
-#: blocks/menu/index.js:24
+#: blocks/boissons/index.js:26 blocks/menu-du-jour/index.js:26
+#: blocks/menu/index.js:26
 msgid "Options d'affichage"
 msgstr "Anzeigeoptionen"
 
-#: blocks/boissons/index.js:26 blocks/menu/index.js:26
+#: blocks/boissons/index.js:28 blocks/menu/index.js:28
 msgid "Disposition"
 msgstr "Anordnung"
 
-#: blocks/boissons/index.js:29 blocks/menu/index.js:29
+#: blocks/boissons/index.js:31 blocks/menu/index.js:31
 msgid "Liste"
 msgstr "Liste"
 
-#: blocks/boissons/index.js:30 blocks/menu/index.js:30
+#: blocks/boissons/index.js:32 blocks/menu/index.js:32
 msgid "Grille"
 msgstr "Raster"
 
-#: blocks/boissons/index.js:37 blocks/menu/index.js:37
+#: blocks/boissons/index.js:39 blocks/menu/index.js:39
 msgid "Afficher les prix"
 msgstr "Preise anzeigen"
 
-#: blocks/boissons/index.js:44
+#: blocks/boissons/index.js:46
 msgid "Afficher les détails"
 msgstr "Details anzeigen"
 
-#: blocks/menu-du-jour/index.js:29
+#: blocks/menu-du-jour/index.js:31
 msgid "Tout le menu"
 msgstr "Ganzes Menü"
 
-#: blocks/menu-du-jour/index.js:30
+#: blocks/menu-du-jour/index.js:32
 msgid "Entrées seulement"
 msgstr "Nur Vorspeisen"
 
-#: blocks/menu-du-jour/index.js:31
+#: blocks/menu-du-jour/index.js:33
 msgid "Plats seulement"
 msgstr "Nur Hauptgänge"
 
-#: blocks/menu-du-jour/index.js:32
+#: blocks/menu-du-jour/index.js:34
 msgid "Desserts seulement"
 msgstr "Nur Desserts"
 
-#: blocks/menu-du-jour/index.js:39
+#: blocks/menu-du-jour/index.js:41
 msgid "Aujourd'hui seulement"
 msgstr "Nur heute"
 
-#: blocks/menu-du-jour/index.js:46
+#: blocks/menu-du-jour/index.js:48
 msgid "Afficher le prix"
 msgstr "Preis anzeigen"
 
-#: blocks/menu/index.js:44
+#: blocks/menu/index.js:46
 msgid "Afficher les images"
 msgstr "Bilder anzeigen"
 
-#: blocks/menu/index.js:51
+#: blocks/menu/index.js:53
 msgid "Afficher les allergènes"
 msgstr "Allergene anzeigen"
 

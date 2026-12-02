@@ -74,6 +74,18 @@
 	font-style: italic;
 }
 
+/* Libellés des colonnes de prix (« Verre / Bouteille »), au-dessus des prix
+   qu'ils nomment, dans le même ordre et avec le même séparateur. */
+.couverty-category__price-labels {
+	color: var(--couverty-text-muted);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	text-align: right;
+	margin: 0 0 0.5rem 0;
+}
+
 .couverty-category__items {
 	margin-top: 0;
 }
