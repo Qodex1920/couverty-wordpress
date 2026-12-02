@@ -88,7 +88,9 @@ function couverty_price_labels( $category ) {
  *
  * Under labelled columns, every column is written, an empty one as a dash, so
  * that each amount stays under its label: a wine sold by the bottle only reads
- * "– / 42.-" under "Verre / Bouteille", not a bare "42.-".
+ * "– / 42.-" under "Verre / Bouteille", not a bare "42.-". Same rule as
+ * Couverty's own pages: the category's columns at least, one more when an old
+ * price is still set beyond them.
  *
  * @param array $item     Dish or drink from the API (prix, prix2, prix3, prixAffichage).
  * @param array $category Its category (nombrePrix, prixLabels), when the prices sit under its labels.
@@ -101,13 +103,25 @@ function couverty_item_prices( $item, $category = array() ) {
 			: couverty_format_price( isset( $item['prix'] ) ? $item['prix'] : 0 );
 	}
 
-	$columns = array();
-	foreach ( array_slice( array( 'prix', 'prix2', 'prix3' ), 0, (int) $category['nombrePrix'] ) as $key ) {
-		$price     = couverty_format_price( isset( $item[ $key ] ) ? $item[ $key ] : 0 );
-		$columns[] = '' !== $price ? $price : '–';
+	$prices = array();
+	foreach ( array( 'prix', 'prix2', 'prix3' ) as $key ) {
+		$prices[] = couverty_format_price( isset( $item[ $key ] ) ? $item[ $key ] : 0 );
 	}
 
-	return array_diff( $columns, array( '–' ) ) ? implode( ' / ', $columns ) : '';
+	$filled = array_keys( array_filter( $prices, 'strlen' ) );
+	if ( ! $filled ) {
+		return '';
+	}
+
+	$columns = array_slice( $prices, 0, max( (int) $category['nombrePrix'], end( $filled ) + 1 ) );
+
+	foreach ( $columns as $i => $price ) {
+		if ( '' === $price ) {
+			$columns[ $i ] = '–';
+		}
+	}
+
+	return implode( ' / ', $columns );
 }
 
 /**

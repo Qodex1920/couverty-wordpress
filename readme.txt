@@ -4,7 +4,7 @@ Tags: restaurant, menu, réservation, booking, food
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.13.2
+Stable tag: 1.13.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,11 @@ Oui. En plus des shortcodes, les données sont exposées en types de contenu per
 Ajoutez `add_filter( 'couverty_enqueue_public_styles', '__return_false' );` puis rechargez-le uniquement où vous en avez besoin.
 
 == Changelog ==
+
+= 1.13.3 =
+* Cartes à plusieurs prix : un prix resté dans une colonne retirée de la catégorie s'affiche de nouveau, dans sa colonne, comme sur la page Couverty du restaurant
+* Synchronisation : une réponse qui n'est pas la carte (page d'erreur d'un proxy, par exemple) ne vide plus les menus du jour
+* Synchronisation : les fiches et catégories dont le nom contient « & » ne sont plus réécrites à chaque passage
 
 = 1.13.2 =
 * Mise à jour : la version 1.13.1 n'était pas proposée aux sites déjà en 1.13.0. Celle-ci l'est, et reprend ses changements

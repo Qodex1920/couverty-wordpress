@@ -327,7 +327,9 @@ class Couverty_Sync {
 		// réponse valide : une panne laisse aux pages la dernière carte connue.
 		$menu = $api->get_menu( 'all', true );
 
-		if ( ! is_array( $menu ) ) {
+		// `plats` et `boissons` sont toujours là dans une vraie réponse : sans eux
+		// (réponse d'un proxy, par exemple), rien n'est lu ni nettoyé.
+		if ( ! is_array( $menu ) || ! isset( $menu['plats'], $menu['boissons'] ) ) {
 			$error = $api->get_last_error_message();
 			if ( ! $error ) {
 				$error = __( 'L\'API n\'a renvoyé aucune donnée : les données existantes sont conservées.', 'couverty' );
@@ -337,14 +339,10 @@ class Couverty_Sync {
 			return array( 'success' => false, 'error' => $error );
 		}
 
-		$counts = array( 'plats' => 0, 'boissons' => 0, 'menus' => 0, 'evenements' => 0 );
-
-		if ( isset( $menu['plats'] ) ) {
-			$counts['plats'] = $this->sync_plats( $menu['plats'] );
-		}
-		if ( isset( $menu['boissons'] ) ) {
-			$counts['boissons'] = $this->sync_boissons( $menu['boissons'] );
-		}
+		$counts = array(
+			'plats'    => $this->sync_plats( $menu['plats'] ),
+			'boissons' => $this->sync_boissons( $menu['boissons'] ),
+		);
 
 		// Une réponse valide sans `menuSemaine` veut dire « aucun menu du jour » :
 		// les fiches restantes doivent partir, pas rester affichées.
@@ -714,8 +712,9 @@ class Couverty_Sync {
 
 			// Une fiche inchangée n'est pas réécrite : la synchro passe toutes les
 			// 30 minutes, et chaque écriture réveille les extensions accrochées à save_post.
+			// Décodée avant comparaison : WordPress peut avoir stocké « & » en « &amp; ».
 			foreach ( array( 'post_title', 'post_content', 'post_status', 'menu_order' ) as $field ) {
-				if ( isset( $args[ $field ] ) && (string) $existing[0]->$field !== (string) $args[ $field ] ) {
+				if ( isset( $args[ $field ] ) && wp_specialchars_decode( (string) $existing[0]->$field ) !== (string) $args[ $field ] ) {
 					$args['ID'] = $post_id;
 					wp_update_post( wp_slash( $args ) );
 					break;
@@ -789,7 +788,8 @@ class Couverty_Sync {
 		if ( is_array( $known ) && $known ) {
 			$term = $known[0];
 
-			if ( $term->name !== $name || $term->description !== $description ) {
+			// Décodés avant comparaison : WordPress stocke « & » en « &amp; ».
+			if ( wp_specialchars_decode( $term->name ) !== $name || wp_specialchars_decode( $term->description ) !== $description ) {
 				wp_update_term( $term->term_id, $taxonomy, wp_slash( array( 'name' => $name, 'description' => $description ) ) );
 			}
 

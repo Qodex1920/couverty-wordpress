@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Couverty 1.9.2\n"
 "Report-Msgid-Bugs-To: https://couverty.ch\n"
-"POT-Creation-Date: 2026-12-02T12:44:35+00:00\n"
+"POT-Creation-Date: 2026-12-02T13:06:11+00:00\n"
 "PO-Revision-Date: 2026-08-05 07:05+0000\n"
 "Last-Translator: Couverty\n"
 "Language-Team: Deutsch (Schweiz)\n"
@@ -888,7 +888,7 @@ msgstr ""
 msgid "Unable to fetch data from Couverty API."
 msgstr "Die Daten der Couverty-API können nicht abgerufen werden."
 
-#: includes/class-couverty-schema.php:77 includes/class-couverty-sync.php:624
+#: includes/class-couverty-schema.php:77 includes/class-couverty-sync.php:622
 #: templates/menu-du-jour.php:37
 msgid "ou"
 msgstr "oder"
@@ -1024,7 +1024,7 @@ msgstr "URL der öffentlichen Detailseite der Veranstaltung"
 msgid "Aucun changement détecté, synchronisation ignorée."
 msgstr "Keine Änderungen erkannt, Synchronisation übersprungen."
 
-#: includes/class-couverty-sync.php:333
+#: includes/class-couverty-sync.php:335
 msgid ""
 "L'API n'a renvoyé aucune donnée : les données existantes sont conservées."
 msgstr ""
