@@ -29,7 +29,7 @@ $show_credit = apply_filters( 'couverty_reservation_credit', true );
 
 // Served in clear text for crawlers that do not run JS; widget.js replaces it
 // with the iframe as soon as the widget mounts.
-$reserve_url = $base_url . '/' . rawurlencode( $slug ) . '/reserver';
+$reserve_url = couverty_page_url( $base_url, $slug, '/reserver' );
 
 $logo_url = add_query_arg(
 	array(

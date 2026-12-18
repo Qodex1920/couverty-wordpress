@@ -240,7 +240,7 @@ class Couverty_API {
 	 * @return string
 	 */
 	public function build_event_url( $slug, $event_id ) {
-		return rtrim( $this->base_url, '/' ) . '/' . rawurlencode( $slug ) . '/evenements/' . rawurlencode( $event_id );
+		return couverty_page_url( $this->base_url, $slug, '/evenements/' . rawurlencode( $event_id ) );
 	}
 
 	/**

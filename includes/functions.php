@@ -23,6 +23,25 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Public URL of a restaurant page on Couverty (`/reserver`, `/evenements/<id>`).
+ * Restaurant pages live on resto.couverty.ch, apart from Couverty's own site
+ * (couverty.ch/<slug> redirects there). A custom base URL (`COUVERTY_BASE_URL`,
+ * local development) keeps them on that host.
+ *
+ * @param string $base_url Couverty base URL from the settings.
+ * @param string $slug     Restaurant slug.
+ * @param string $path     Path under the restaurant, with its leading slash.
+ * @return string
+ */
+function couverty_page_url( $base_url, $slug, $path = '' ) {
+	$base = untrailingslashit( $base_url );
+	if ( 'https://couverty.ch' === $base ) {
+		$base = 'https://resto.couverty.ch';
+	}
+	return $base . '/' . rawurlencode( $slug ) . $path;
+}
+
+/**
  * Price of a dish, a drink or a menu, written the way Couverty writes it on
  * every surface: "25.-" for a round amount, "4.50" otherwise, never a currency
  * (a menu is in one currency: repeating it on each line says nothing).

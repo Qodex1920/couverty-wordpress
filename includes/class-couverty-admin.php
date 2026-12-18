@@ -257,7 +257,7 @@ class Couverty_Admin {
 				'couverty_date_debut' => array( 'label' => __( 'Date de début', 'couverty' ), 'type' => 'string', 'hint' => 'ISO 8601' ),
 				'couverty_date_fin'   => array( 'label' => __( 'Date de fin', 'couverty' ), 'type' => 'string', 'hint' => __( 'ISO 8601, optionnel', 'couverty' ) ),
 				'couverty_image_url'  => array( 'label' => __( 'Image URL', 'couverty' ), 'type' => 'string' ),
-				'couverty_url'        => array( 'label' => __( 'Lien vers l\'événement', 'couverty' ), 'type' => 'string', 'hint' => __( 'Page détail sur couverty.ch', 'couverty' ) ),
+				'couverty_url'        => array( 'label' => __( 'Lien vers l\'événement', 'couverty' ), 'type' => 'string', 'hint' => __( 'Page détail sur resto.couverty.ch', 'couverty' ) ),
 			),
 		);
 	}

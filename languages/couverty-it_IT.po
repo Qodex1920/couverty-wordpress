@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Couverty 1.9.2\n"
 "Report-Msgid-Bugs-To: https://couverty.ch\n"
-"POT-Creation-Date: 2026-12-02T13:06:11+00:00\n"
+"POT-Creation-Date: 2026-12-18T10:40:02+00:00\n"
 "PO-Revision-Date: 2026-08-05 07:05+0000\n"
 "Last-Translator: Couverty\n"
 "Language-Team: Italiano\n"
@@ -230,8 +230,8 @@ msgid "Lien vers l'événement"
 msgstr "Link all'evento"
 
 #: includes/class-couverty-admin.php:260
-msgid "Page détail sur couverty.ch"
-msgstr "Pagina di dettaglio su couverty.ch"
+msgid "Page détail sur resto.couverty.ch"
+msgstr "Pagina di dettaglio su resto.couverty.ch"
 
 #: includes/class-couverty-admin.php:272 includes/class-couverty-sync.php:104
 msgid "Plats"
@@ -1027,35 +1027,35 @@ msgstr "L'API non ha restituito dati: i dati esistenti vengono conservati."
 msgid "Fermer"
 msgstr "Chiudi"
 
-#: includes/functions.php:53
+#: includes/functions.php:72
 msgid "Cette semaine"
 msgstr "Questa settimana"
 
-#: includes/functions.php:54
+#: includes/functions.php:73
 msgid "Lundi"
 msgstr "Lunedì"
 
-#: includes/functions.php:55
+#: includes/functions.php:74
 msgid "Mardi"
 msgstr "Martedì"
 
-#: includes/functions.php:56
+#: includes/functions.php:75
 msgid "Mercredi"
 msgstr "Mercoledì"
 
-#: includes/functions.php:57
+#: includes/functions.php:76
 msgid "Jeudi"
 msgstr "Giovedì"
 
-#: includes/functions.php:58
+#: includes/functions.php:77
 msgid "Vendredi"
 msgstr "Venerdì"
 
-#: includes/functions.php:59
+#: includes/functions.php:78
 msgid "Samedi"
 msgstr "Sabato"
 
-#: includes/functions.php:60
+#: includes/functions.php:79
 msgid "Dimanche"
 msgstr "Domenica"
 

@@ -88,7 +88,7 @@ class Couverty {
 		}
 
 		$home        = untrailingslashit( home_url() );
-		$reserve_url = untrailingslashit( $settings['base_url'] ) . '/' . rawurlencode( $settings['slug'] ) . '/reserver';
+		$reserve_url = couverty_page_url( $settings['base_url'], $settings['slug'], '/reserver' );
 
 		$schema = array(
 			'@context'            => 'https://schema.org',

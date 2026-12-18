@@ -4,7 +4,7 @@ Tags: restaurant, menu, réservation, booking, food
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.13.3
+Stable tag: 1.13.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,9 @@ Oui. En plus des shortcodes, les données sont exposées en types de contenu per
 Ajoutez `add_filter( 'couverty_enqueue_public_styles', '__return_false' );` puis rechargez-le uniquement où vous en avez besoin.
 
 == Changelog ==
+
+= 1.13.4 =
+* Les liens vers les pages du restaurant (réservation, détail d'un événement) mènent à sa nouvelle adresse, resto.couverty.ch. Les anciens liens restent valables : ils y redirigent.
 
 = 1.13.3 =
 * Cartes à plusieurs prix : un prix resté dans une colonne retirée de la catégorie s'affiche de nouveau, dans sa colonne, comme sur la page Couverty du restaurant
